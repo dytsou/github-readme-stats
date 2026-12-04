@@ -37,11 +37,11 @@ jobs:
 
       - name: Publish to npmjs
         id: npmjs
-        uses: dytsou/release/npm-publish@2cd0db49a208aa8c039390cfc94f9ca8222ff86e # v1.4.1
+        uses: dytsou/release/npm-publish@defb2cb9d7bb34daf6cd542b6dbe00fb94553862 # v1.4.2
 
       - name: Publish to GitHub Packages
         id: ghpkg
-        uses: dytsou/release/github-packages@2cd0db49a208aa8c039390cfc94f9ca8222ff86e # v1.4.1
+        uses: dytsou/release/github-packages@defb2cb9d7bb34daf6cd542b6dbe00fb94553862 # v1.4.2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Skip reinstall when npmjs already installed deps in this job.
@@ -54,7 +54,7 @@ jobs:
         if:
           steps.npmjs.outputs.published == 'true' ||
           steps.ghpkg.outputs.published == 'true'
-        uses: dytsou/release/github@2cd0db49a208aa8c039390cfc94f9ca8222ff86e # v1.3.5 (@v1)
+        uses: dytsou/release/github@defb2cb9d7bb34daf6cd542b6dbe00fb94553862 # v1.3.5 (@v1)
         with:
           from-package-json: "true"
           move-major-tag: "false"
