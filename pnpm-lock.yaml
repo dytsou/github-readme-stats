@@ -194,16 +194,16 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.6
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@5.0.0)
       axios:
         specifier: ^1.21.0
-        version: 1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       dotenv:
         specifier: ^18.0.9
         version: 18.0.10
       emoji-name-map:
         specifier: ^2.0.3
-        version: 2.0.3
+        version: 2.0.5
       escape-html:
         specifier: ^1.0.3
         version: 1.0.3
@@ -211,8 +211,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       hono:
-        specifier: ^4.13.16
-        version: 4.13.23
+        specifier: ^5.0.0
+        version: 5.0.0
       word-wrap:
         specifier: ^1.2.5
         version: 1.2.5
@@ -246,7 +246,7 @@ importers:
         version: 5.1.2(vitest@5.1.2)
       axios-mock-adapter:
         specifier: ^2.1.0
-        version: 2.1.0(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))
+        version: 2.1.0(axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))
       color-contrast-checker:
         specifier: ^2.1.0
         version: 2.1.0
@@ -1233,8 +1233,8 @@ packages:
     peerDependencies:
       axios: '>= 0.17.0'
 
-  axios@1.21.1:
-    resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
@@ -1392,8 +1392,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  emoji-name-map@2.0.3:
-    resolution: {integrity: sha512-3KBuQuhYkRtLd9utBKfTtclbWP3IytC1FNcXg+NKARltPSYpkg/MLiklGv4vLwl8A8jMQjdneXNBYx8k0rrg+g==}
+  emoji-name-map@2.0.5:
+    resolution: {integrity: sha512-FjwK77UF9JbCW2A7GcTgVwIi4cPQizqTCpL3EqMNP9a4it79iXEbjVX5HwIs/fW6LWuFhS68OvFN9U8WcPhqPA==}
 
   encodeurl@2.0.1:
     resolution: {integrity: sha512-Ev/hIyePLZtpL98x562lvPtenrUfGr0lfaf44HFZ+hDEwso7ccV9QAZrEVLg0hxNAzygaAFxy2dYaAKKM0G06A==}
@@ -1648,9 +1648,9 @@ packages:
     resolution: {integrity: sha512-MkUeB0cTIlppeSsndgESkfFD21T2nXPRaBStLtf3cAYA2bVEFdXlodZB0TukwZiobPD1Ksax5DK4RTZeaXCI3Q==}
     hasBin: true
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.0:
+    resolution: {integrity: sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw==}
+    engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -2048,10 +2048,6 @@ packages:
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
@@ -2733,9 +2729,9 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@5.0.0)':
     dependencies:
-      hono: 4.13.23
+      hono: 5.0.0
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -3238,18 +3234,17 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  axios-mock-adapter@2.1.0(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)):
+  axios-mock-adapter@2.1.0(axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)):
     dependencies:
-      axios: 1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       fast-deep-equal: 3.1.3
       is-buffer: 2.0.5
 
-  axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       follow-redirects: 1.16.2(debug@4.4.3(supports-color@10.2.2))
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@10.2.2)
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -3397,7 +3392,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  emoji-name-map@2.0.3: {}
+  emoji-name-map@2.0.5: {}
 
   encodeurl@2.0.1: {}
 
@@ -3722,7 +3717,7 @@ snapshots:
 
   hjson@3.2.2: {}
 
-  hono@4.13.23: {}
+  hono@5.0.0: {}
 
   hookified@1.15.1: {}
 
@@ -4062,8 +4057,6 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
-
-  proxy-from-env@2.1.0: {}
 
   punycode@2.3.1: {}
 

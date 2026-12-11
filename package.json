@@ -100,7 +100,7 @@
     "emoji-name-map": "^2.0.3",
     "escape-html": "^1.0.3",
     "github-username-regex": "^1.0.0",
-    "hono": "^4.13.16",
+    "hono": "^5.0.0",
     "word-wrap": "^1.2.5"
   },
   "lint-staged": {
