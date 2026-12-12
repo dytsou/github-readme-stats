@@ -1,6 +1,6 @@
 {
   "name": "@dytsou/github-readme-stats",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "packageManager": "pnpm@12.20.0",
   "description": "Dynamically generate stats for your GitHub readme",
   "keywords": [
