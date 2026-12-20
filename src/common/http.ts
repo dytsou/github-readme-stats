@@ -7,8 +7,6 @@ const cloudflareFetchOptions: RequestInit = { cache: "no-store" };
 export interface GitHubResponse {
   status: number;
   url?: string;
-  // Not set by Octokit; read only by the error-type fallback in graphql.ts.
-  statusText?: string;
   headers: Record<string, string | number | string[] | undefined>;
   // biome-ignore lint/suspicious/noExplicitAny: GraphQL payload shape is modeled per fetcher; tightening it is the next step.
   data: any;
