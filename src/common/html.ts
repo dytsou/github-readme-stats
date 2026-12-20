@@ -28,7 +28,7 @@ const escapeCSSValue = (value: string) => {
   const strValue = typeof value === "string" ? value : String(value);
 
   // Escape quotes and special characters that could break out of attribute context
-  return strValue
+  const cssEscaped = strValue
     .replaceAll("\\", String.raw`\\`) // Escape backslashes first
     .replaceAll('"', String.raw`\"`) // Escape double quotes
     .replaceAll("'", String.raw`\'`) // Escape single quotes
@@ -37,6 +37,9 @@ const escapeCSSValue = (value: string) => {
     .replaceAll("\f", "") // Remove form feeds
     .replaceAll("<", String.raw`\3C `) // Escape less-than
     .replaceAll(">", String.raw`\3E `); // Escape greater-than
+
+  // HTML-encode last: a bare `\"` does not stop a `"` from closing an XML attribute
+  return encodeHTML(cssEscaped);
 };
 
 export { encodeHTML, escapeCSSValue };

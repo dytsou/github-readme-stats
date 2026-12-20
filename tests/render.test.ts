@@ -85,8 +85,9 @@ describe("Test render.js", () => {
 
   it("should escape CSS values correctly", () => {
     // Test escapeCSSValue function directly
-    expect(escapeCSSValue('test"value')).toBe('test\\"value');
-    expect(escapeCSSValue("test'value")).toBe("test\\'value");
+    expect(escapeCSSValue('test"value')).toBe("test\\&quot;value");
+    expect(escapeCSSValue("test'value")).toBe("test\\&#39;value");
+    expect(escapeCSSValue('red" onload="x')).not.toContain('"');
     expect(escapeCSSValue("test<script>")).toContain("\\3C");
     expect(escapeCSSValue("test>value")).toContain("\\3E");
     expect(escapeCSSValue("test\nvalue")).toContain("\\A");
