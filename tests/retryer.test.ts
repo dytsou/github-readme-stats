@@ -1,5 +1,3 @@
-// @ts-check
-
 import { vi, describe, expect, it } from "vitest";
 import "@testing-library/jest-dom";
 import { RETRIES, retryer } from "../src/common/retryer.js";
@@ -19,7 +17,6 @@ const fetcherFail = vi.fn(() => {
 const fetcherFailOnSecondTry = vi.fn((_vars, _token, retries) => {
   return new Promise((res) => {
     // faking rate limit
-    // @ts-ignore
     if (retries < 1) {
       return res({ data: { errors: [{ type: "RATE_LIMITED" }] } });
     }
@@ -31,7 +28,6 @@ const fetcherFailWithMessageBasedRateLimitErr = vi.fn(
   (_vars, _token, retries) => {
     return new Promise((res) => {
       // faking rate limit
-      // @ts-ignore
       if (retries < 1) {
         return res({
           data: {
@@ -90,7 +86,6 @@ describe("Test Retryer", () => {
       );
     } catch (err) {
       expect(fetcherFail).toHaveBeenCalledTimes(RETRIES + 1);
-      // @ts-ignore
       expect(err.message).toBe("Downtime due to GitHub API rate limiting");
     }
   });

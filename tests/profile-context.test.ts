@@ -66,7 +66,7 @@ const buildFaker = (
 ) => {
   const req = {
     query: {
-      username: "anuraghazra",
+      username: "dytsou",
       ...query,
     },
   };
@@ -112,7 +112,7 @@ describe("Test /api/profile/context", () => {
     );
     expect(res.send).toHaveBeenCalledWith(
       expect.objectContaining({
-        username: "anuraghazra",
+        username: "dytsou",
         stats: expect.objectContaining({ totalStars: 100 }),
         languages: expect.arrayContaining([
           expect.objectContaining({ name: "JavaScript", percent: 100 }),

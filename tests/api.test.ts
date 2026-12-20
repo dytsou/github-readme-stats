@@ -1,5 +1,4 @@
-// @ts-check
-
+import { data_stats, stats } from "./fixtures/api-stats.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFetchMock } from "./helpers/fetch-mock.js";
 import api from "../api/index.js";
@@ -11,20 +10,6 @@ import { CACHE_TTL, DURATIONS } from "../src/common/cache.js";
 /**
  * @type {import("../src/fetchers/types").StatsData}
  */
-const stats = {
-  name: "Anurag Hazra",
-  totalStars: 100,
-  totalCommits: 200,
-  totalIssues: 300,
-  totalPRs: 400,
-  totalPRsMerged: 320,
-  mergedPRsPercentage: 80,
-  totalReviews: 50,
-  totalDiscussionsStarted: 10,
-  totalDiscussionsAnswered: 40,
-  contributedTo: 50,
-  rank: { level: "DEV", percentile: 0 },
-};
 
 stats.rank = calculateRank({
   all_commits: false,
@@ -36,38 +21,6 @@ stats.rank = calculateRank({
   stars: stats.totalStars,
   followers: 0,
 });
-
-const data_stats = {
-  data: {
-    user: {
-      name: stats.name,
-      repositoriesContributedTo: { totalCount: stats.contributedTo },
-      commits: {
-        totalCommitContributions: stats.totalCommits,
-      },
-      reviews: {
-        totalPullRequestReviewContributions: stats.totalReviews,
-      },
-      pullRequests: { totalCount: stats.totalPRs },
-      mergedPullRequests: { totalCount: stats.totalPRsMerged },
-      openIssues: { totalCount: stats.totalIssues },
-      closedIssues: { totalCount: 0 },
-      followers: { totalCount: 0 },
-      repositoryDiscussions: { totalCount: stats.totalDiscussionsStarted },
-      repositoryDiscussionComments: {
-        totalCount: stats.totalDiscussionsAnswered,
-      },
-      repositories: {
-        totalCount: 1,
-        nodes: [{ stargazers: { totalCount: 100 } }],
-        pageInfo: {
-          hasNextPage: false,
-          endCursor: "cursor",
-        },
-      },
-    },
-  },
-};
 
 const error = {
   errors: [
@@ -82,11 +35,10 @@ const error = {
 
 const mock = createFetchMock();
 
-// @ts-ignore
 const faker = (query, data) => {
   const req = {
     query: {
-      username: "anuraghazra",
+      username: "dytsou",
       ...query,
     },
   };
@@ -162,7 +114,7 @@ describe("Test /api/", () => {
   it("should get the query options", async () => {
     const { req, res } = faker(
       {
-        username: "anuraghazra",
+        username: "dytsou",
         hide: "issues,prs,contribs",
         show_icons: true,
         hide_border: true,
@@ -328,7 +280,7 @@ describe("Test /api/", () => {
   it("should allow changing ring_color", async () => {
     const { req, res } = faker(
       {
-        username: "anuraghazra",
+        username: "dytsou",
         hide: "issues,prs,contribs",
         show_icons: true,
         hide_border: true,
@@ -401,11 +353,11 @@ describe("Test /api/", () => {
 
   it("should render error card when include_all_commits true and upstream API fails", async () => {
     mock
-      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .onGet("https://api.github.com/search/commits?q=author:dytsou")
       .reply(200, { error: "Some test error message" });
 
     const { req, res } = faker(
-      { username: "anuraghazra", include_all_commits: true },
+      { username: "dytsou", include_all_commits: true },
       data_stats,
     );
 

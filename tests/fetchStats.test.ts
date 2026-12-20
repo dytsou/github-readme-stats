@@ -123,7 +123,7 @@ afterEach(() => {
 
 describe("Test fetchStats", () => {
   it("should fetch correct stats", async () => {
-    const stats = await fetchStats("anuraghazra");
+    const stats = await fetchStats("dytsou");
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -159,7 +159,7 @@ describe("Test fetchStats", () => {
       .onPost("https://api.github.com/graphql")
       .replyOnce(200, data_repo_zero_stars);
 
-    const stats = await fetchStats("anuraghazra");
+    const stats = await fetchStats("dytsou");
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -191,17 +191,17 @@ describe("Test fetchStats", () => {
     mock.reset();
     mock.onPost("https://api.github.com/graphql").reply(200, error);
 
-    await expect(fetchStats("anuraghazra")).rejects.toThrow(
+    await expect(fetchStats("dytsou")).rejects.toThrow(
       "Could not resolve to a User with the login of 'noname'.",
     );
   });
 
   it("should fetch total commits", async () => {
     mock
-      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .onGet("https://api.github.com/search/commits?q=author:dytsou")
       .reply(200, { total_count: 1000 });
 
-    const stats = await fetchStats("anuraghazra", true);
+    const stats = await fetchStats("dytsou", true);
     expect(mock.history.get[0].fetchOptions).toEqual({ cache: "no-store" });
     const rank = calculateRank({
       all_commits: true,
@@ -238,20 +238,20 @@ describe("Test fetchStats", () => {
 
   it("should throw specific error when include_all_commits true and API returns error", async () => {
     mock
-      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .onGet("https://api.github.com/search/commits?q=author:dytsou")
       .reply(200, { error: "Some test error message" });
 
-    await expect(fetchStats("anuraghazra", true)).rejects.toThrow(
+    await expect(fetchStats("dytsou", true)).rejects.toThrow(
       "Could not fetch total commits.",
     );
   });
 
   it("should exclude stars of the `test-repo-1` repository", async () => {
     mock
-      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .onGet("https://api.github.com/search/commits?q=author:dytsou")
       .reply(200, { total_count: 1000 });
 
-    const stats = await fetchStats("anuraghazra", true, ["test-repo-1"]);
+    const stats = await fetchStats("dytsou", true, ["test-repo-1"]);
     const rank = calculateRank({
       all_commits: true,
       commits: 1000,
@@ -282,7 +282,7 @@ describe("Test fetchStats", () => {
   it("should fetch two pages of stars if 'FETCH_MULTI_PAGE_STARS' env variable is set to `true`", async () => {
     process.env.FETCH_MULTI_PAGE_STARS = "true";
 
-    const stats = await fetchStats("anuraghazra");
+    const stats = await fetchStats("dytsou");
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -313,7 +313,7 @@ describe("Test fetchStats", () => {
   it("should fetch one page of stars if 'FETCH_MULTI_PAGE_STARS' env variable is set to `false`", async () => {
     process.env.FETCH_MULTI_PAGE_STARS = "false";
 
-    const stats = await fetchStats("anuraghazra");
+    const stats = await fetchStats("dytsou");
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -344,7 +344,7 @@ describe("Test fetchStats", () => {
   it("should fetch one page of stars if 'FETCH_MULTI_PAGE_STARS' env variable is not set", async () => {
     process.env.FETCH_MULTI_PAGE_STARS = undefined;
 
-    const stats = await fetchStats("anuraghazra");
+    const stats = await fetchStats("dytsou");
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -373,7 +373,7 @@ describe("Test fetchStats", () => {
   });
 
   it("should not fetch additional stats data when it not requested", async () => {
-    const stats = await fetchStats("anuraghazra");
+    const stats = await fetchStats("dytsou");
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -402,7 +402,7 @@ describe("Test fetchStats", () => {
   });
 
   it("should fetch additional stats when it requested", async () => {
-    const stats = await fetchStats("anuraghazra", false, [], true, true, true);
+    const stats = await fetchStats("dytsou", false, [], true, true, true);
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
@@ -432,7 +432,7 @@ describe("Test fetchStats", () => {
 
   it("should get commits of provided year", async () => {
     const stats = await fetchStats(
-      "anuraghazra",
+      "dytsou",
       false,
       [],
       false,
@@ -473,7 +473,7 @@ describe("Test fetchStats", () => {
     mock
       .onPost("https://api.github.com/graphql")
       .reply(200, data_without_pull_requests);
-    const stats = await fetchStats("anuraghazra", false, [], true);
+    const stats = await fetchStats("dytsou", false, [], true);
     const rank = calculateRank({
       all_commits: false,
       commits: 100,
