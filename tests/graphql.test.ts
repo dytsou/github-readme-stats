@@ -23,4 +23,8 @@ describe("throwIfGraphQLErrors", () => {
       "Please try again later",
     );
   });
+
+  it("does nothing when the errors array is empty", () => {
+    expect(() => throwIfGraphQLErrors(response([]))).not.toThrow();
+  });
 });
