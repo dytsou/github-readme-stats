@@ -1,4 +1,3 @@
-// @ts-check
 import type { HttpRequest, HttpResponse } from "./http-types.js";
 
 import {

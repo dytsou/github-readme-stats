@@ -1,7 +1,5 @@
-import type { RepoCardInput } from "./types.js";
+import type { RepoCardInput, RepoCardOptions } from "./types.js";
 import type { RepositoryData } from "../fetchers/types.js";
-import type { RepoCardOptions } from "./types.js";
-// @ts-check
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
@@ -182,10 +180,8 @@ const renderRepoCard = (
 
   let badgeSvg = "";
   if (isTemplate) {
-    // @ts-ignore
     badgeSvg = getBadgeSVG(i18n.t("repocard.template"), colors.textColor);
   } else if (isArchived) {
-    // @ts-ignore
     badgeSvg = getBadgeSVG(i18n.t("repocard.archived"), colors.textColor);
   }
 

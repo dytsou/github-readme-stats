@@ -1,5 +1,3 @@
-// @ts-check
-
 import { renderStreakCard } from "../src/cards/streak.js";
 import {
   createContributionHandler,

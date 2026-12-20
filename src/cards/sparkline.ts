@@ -1,12 +1,13 @@
-import type { DayCount } from "../fetchers/contribution-math.js";
+import {
+  type DayCount,
+  buildSparklineCumulativeSeries,
+} from "../fetchers/contribution-math.js";
 import type { SparklineCardOptions } from "./types.js";
-// @ts-check
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { escapeCSSValue } from "../common/html.js";
 import { clampValue } from "../common/ops.js";
-import { buildSparklineCumulativeSeries } from "../fetchers/contribution-math.js";
 
 /** @typedef {import("../fetchers/commit-history.js").CommitSparklineData} CommitSparklineData */
 

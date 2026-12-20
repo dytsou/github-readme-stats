@@ -1,5 +1,4 @@
-import type { CardColorInput } from "./card-types.js";
-// @ts-check
+import type { CardColorInput, RawColorInput } from "./card-types.js";
 import type { HttpResponse } from "./http-types.js";
 
 /**
@@ -54,7 +53,7 @@ const createValidatedColorOptions = ({
   theme,
   icon_color,
   ring_color,
-}: CardColorInput) => ({
+}: RawColorInput) => ({
   title_color: validateColor(title_color),
   text_color: validateColor(text_color),
   bg_color: validateColor(bg_color),
@@ -465,7 +464,7 @@ const prepareUsernameSvgAccess = ({
 }: {
   res: HttpResponse;
   username: string | string[] | undefined;
-  colorParams: CardColorInput;
+  colorParams: RawColorInput;
 }) => {
   setSvgContentType(res);
   const colorOptions = createValidatedColorOptions(colorParams);
@@ -509,6 +508,10 @@ export {
   prepareUsernameSvgAccess,
 };
 
+/** Join a repeated query value the way String() does for arrays. */
+const joinQueryValue = (value: string | string[]): string =>
+  Array.isArray(value) ? value.join(",") : value;
+
 /**
  * Express gives a repeated query param as an array. The card code has always
  * coerced such values with String(), so do that once here. Handlers then see
@@ -523,7 +526,7 @@ const flattenQuery = (
   Object.fromEntries(
     Object.entries(query).map(([key, value]) => [
       key,
-      value === undefined ? undefined : String(value),
+      value === undefined ? undefined : joinQueryValue(value),
     ]),
   );
 

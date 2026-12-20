@@ -1,5 +1,3 @@
-// @ts-check
-
 export interface CalendarDay {
   date: string;
   contributionCount: number;

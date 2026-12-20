@@ -1,5 +1,4 @@
 import type { CardColorInput } from "./card-types.js";
-// @ts-check
 
 import escapeHtml from "escape-html";
 import { SECONDARY_ERROR_MESSAGES, TRY_AGAIN_LATER } from "./error.js";

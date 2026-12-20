@@ -1,5 +1,3 @@
-// @ts-check
-
 // Initialize process.env early to prevent errors during module imports
 // This is safe because if we're in Node.js, process.env already exists
 // If we're in Workers, we'll populate it later via setupWorkerEnv

@@ -1,5 +1,4 @@
 import type { WakaTimeData } from "./types.js";
-// @ts-check
 
 import axios from "axios";
 import { CustomError, MissingParamError } from "../common/error.js";

@@ -1,5 +1,3 @@
-// @ts-check
-
 interface LanguageEdge {
   size: number;
   node: { name: string; color: string | null };
@@ -140,7 +138,7 @@ const fetchTopLanguages = async (
 
   // filter out repositories to be hidden
   const visibleNodes = repoNodes
-    .sort((a: RepoNode, b: RepoNode) => b.size - a.size)
+    .toSorted((a: RepoNode, b: RepoNode) => b.size - a.size)
     .filter((name: RepoNode) => !repoToHide[name.name]);
 
   let repoCount = 0;
@@ -160,10 +158,7 @@ const fetchTopLanguages = async (
         // if we already have the language in the accumulator
         // & the current language name is same as previous name
         // add the size to the language size and increase repoCount.
-        if (
-          acc[prev.node.name] &&
-          prev.node.name === acc[prev.node.name].name
-        ) {
+        if (acc[prev.node.name]?.name === prev.node.name) {
           langSize = prev.size + acc[prev.node.name].size;
           repoCount += 1;
         } else {

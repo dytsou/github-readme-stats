@@ -5,7 +5,6 @@ import type {
   StatsData,
   TopLangData,
 } from "./../fetchers/types.js";
-// @ts-check
 
 import { kFormatter } from "../common/fmt.js";
 

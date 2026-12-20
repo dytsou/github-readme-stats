@@ -1,6 +1,5 @@
 import type { CardColorInput } from "./card-types.js";
 import type { HttpResponse } from "./http-types.js";
-// @ts-check
 
 import { renderError } from "./render.js";
 import { blacklist } from "./blacklist.js";

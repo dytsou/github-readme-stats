@@ -1,5 +1,3 @@
-// @ts-check
-
 const FALLBACK_LOCALE = "en";
 
 /**

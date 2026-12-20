@@ -1,3 +1,4 @@
+import type { ResponseHeaders } from "./http-types.js";
 import { request as octokitRequest } from "@octokit/request";
 
 // Cloudflare Workers supports `no-store` and `no-cache`, but rejects the
@@ -19,7 +20,7 @@ export interface GraphQLBody<T> {
 export interface GitHubResponse<T = unknown> {
   status: number;
   url?: string;
-  headers: Record<string, string | number | string[] | undefined>;
+  headers: ResponseHeaders;
   data: T;
 }
 

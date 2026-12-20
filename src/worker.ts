@@ -19,9 +19,7 @@ const SVG = "image/svg+xml; charset=utf-8";
 
 const registerGet = (app, path, expressHandler) => {
   const handler = adaptExpressHandler(expressHandler);
-  // @ts-ignore - adaptExpressHandler returns a compatible handler
   app.get(path, handler);
-  // @ts-ignore - adaptExpressHandler returns a compatible handler
   app.get(`${path}/`, handler);
 };
 
@@ -42,11 +40,11 @@ const cardRoutes = [
  * @param env Environment variables from Cloudflare
  */
 export default {
-  async fetch(
+  fetch(
     request: Request,
     env: Record<string, unknown>,
     ctx: ExecutionContext,
-  ) {
+  ): Promise<Response> {
     try {
       setupWorkerEnv(env);
 
@@ -97,14 +95,16 @@ export default {
         return svgErrorResponse(err.message || "Unknown error");
       });
 
-      return app.fetch(request, env, ctx);
+      return Promise.resolve(app.fetch(request, env, ctx));
     } catch (error) {
       console.error("Worker setup error:", error);
       console.error("Error stack:", (error as Error).stack);
-      return svgErrorResponse(
-        (error as Error).message || "Unknown error",
-        500,
-        "Worker setup failed",
+      return Promise.resolve(
+        svgErrorResponse(
+          (error as Error).message || "Unknown error",
+          500,
+          "Worker setup failed",
+        ),
       );
     }
   },

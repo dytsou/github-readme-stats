@@ -1,5 +1,4 @@
 import type { GitHubResponse, GraphQLErrorItem } from "./http.js";
-// @ts-check
 
 import { CustomError } from "./error.js";
 import { getGitHubPatKeys, getGitHubPatToken } from "./github-pats.js";
@@ -52,7 +51,6 @@ const retryer = async <T = unknown>(
     // try to fetch with the first token since RETRIES is 0 index i'm adding +1
     const response = await fetcher(
       variables,
-      // @ts-ignore
       getGitHubPatToken(retries),
       // used in tests for faking rate limit
       retries,

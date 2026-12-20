@@ -4,7 +4,6 @@ import type {
   ContributionCalendar,
 } from "../fetchers/contribution-math.js";
 import type { CommonOptions } from "./types.js";
-// @ts-check
 
 import { Card } from "../common/Card.js";
 import { getCardColors, validateColor } from "../common/color.js";

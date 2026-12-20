@@ -1,12 +1,6 @@
-import { toOptionalNumber } from "../src/common/api-utils.js";
-import type { TopLangOptions } from "../src/cards/types.js";
-import { flattenQuery } from "../src/common/api-utils.js";
-import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
-// @ts-check
-
-import { renderTopLanguages } from "../src/cards/top-languages.js";
-import { guardAccess } from "../src/common/access.js";
 import {
+  toOptionalNumber,
+  flattenQuery,
   createValidatedColorOptions,
   handleApiError,
   sendValidationError,
@@ -14,6 +8,11 @@ import {
   applyOptionalBorderRadius,
   resolveRequestLocale,
 } from "../src/common/api-utils.js";
+import type { TopLangOptions } from "../src/cards/types.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
+
+import { renderTopLanguages } from "../src/cards/top-languages.js";
+import { guardAccess } from "../src/common/access.js";
 import {
   CACHE_TTL,
   resolveCacheSeconds,
@@ -31,7 +30,6 @@ const VALID_LAYOUTS = new Set([
 ]);
 const VALID_STATS_FORMATS = new Set(["bytes", "percentages"]);
 
-// @ts-ignore
 /**
  * Vercel/Express request handler.
  *
@@ -153,7 +151,6 @@ export default async function topLangsCardHandler(
       title_color: colorOptions.title_color,
       text_color: colorOptions.text_color,
       bg_color: colorOptions.bg_color,
-      // @ts-ignore - validateTheme returns a validated theme name
       theme: colorOptions.theme,
       layout: layout as TopLangOptions["layout"], // validated above
       langs_count,

@@ -5,7 +5,6 @@ import { load } from "js-yaml";
 const LANGS_FILEPATH = "./src/common/languageColors.json";
 
 //Retrieve languages from github linguist repository yaml file
-//@ts-ignore
 const response = await axios.get(
   "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml",
 );

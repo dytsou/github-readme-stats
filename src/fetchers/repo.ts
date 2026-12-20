@@ -1,5 +1,4 @@
 import type { RepositoryData } from "./types.js";
-// @ts-check
 
 import { MissingParamError } from "../common/error.js";
 import { request } from "../common/http.js";

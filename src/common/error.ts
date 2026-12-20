@@ -1,5 +1,3 @@
-// @ts-check
-
 /**
  * @type {string} A general message to ask user to try again later.
  */
@@ -38,12 +36,12 @@ class CustomError extends Error {
     this.secondaryMessage = SECONDARY_ERROR_MESSAGES[type] || type;
   }
 
-  static MAX_RETRY = "MAX_RETRY";
-  static NO_TOKENS = "NO_TOKENS";
-  static USER_NOT_FOUND = "USER_NOT_FOUND";
-  static GRAPHQL_ERROR = "GRAPHQL_ERROR";
-  static GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
-  static WAKATIME_ERROR = "WAKATIME_ERROR";
+  static readonly MAX_RETRY = "MAX_RETRY";
+  static readonly NO_TOKENS = "NO_TOKENS";
+  static readonly USER_NOT_FOUND = "USER_NOT_FOUND";
+  static readonly GRAPHQL_ERROR = "GRAPHQL_ERROR";
+  static readonly GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
+  static readonly WAKATIME_ERROR = "WAKATIME_ERROR";
 }
 
 /**

@@ -1,5 +1,4 @@
 import type { GitHubResponse, GraphQLBody } from "./http.js";
-// @ts-check
 
 /**
  * Shared GraphQL response error handling for GitHub fetchers.

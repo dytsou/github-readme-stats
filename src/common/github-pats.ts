@@ -1,5 +1,3 @@
-// @ts-check
-
 const GITHUB_PAT_KEY_REGEX = /^GITHUB_PAT(_\d+)?$/;
 const GITHUB_PAT_INDEX_REGEX = /^GITHUB_PAT_(\d+)$/;
 
