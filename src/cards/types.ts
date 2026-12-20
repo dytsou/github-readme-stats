@@ -1,3 +1,4 @@
+import type { RepositoryData, StatsData } from "../fetchers/types.js";
 type RankIcon = "default" | "github" | "percentile";
 
 export type CommonOptions = {
@@ -85,3 +86,37 @@ export type SparklineCardOptions = CommonOptions & {
   hide_title: boolean;
   disable_animations: boolean;
 };
+
+/** Fields the stats card reads. The optional ones render only when `show` asks for them. */
+export type StatsInput = Pick<
+  StatsData,
+  | "name"
+  | "rank"
+  | "totalPRs"
+  | "totalCommits"
+  | "totalIssues"
+  | "totalStars"
+  | "contributedTo"
+> &
+  Partial<
+    Pick<
+      StatsData,
+      | "totalPRsMerged"
+      | "mergedPRsPercentage"
+      | "totalReviews"
+      | "totalDiscussionsStarted"
+      | "totalDiscussionsAnswered"
+    >
+  >;
+
+/** Fields the repo card reads. Missing description, language, and badge flags fall back to defaults. */
+export type RepoCardInput = Pick<
+  RepositoryData,
+  "name" | "nameWithOwner" | "starCount" | "forkCount"
+> &
+  Partial<
+    Pick<
+      RepositoryData,
+      "description" | "primaryLanguage" | "isArchived" | "isTemplate"
+    >
+  >;
