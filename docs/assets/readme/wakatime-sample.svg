@@ -108,108 +108,60 @@
     <svg x="0" y="0" width="100%">
       
       <mask id="rect-mask">
-      <rect x="25" y="0" width="440" height="8" fill="white" rx="5" />
+      <rect x="25" y="0" width="440" height="8" fill="white" rx="5"></rect>
       </mask>
       
-          <rect
-            mask="url(#rect-mask)"
-            data-testid="lang-progress"
-            x="0"
-            y="0"
-            width="204.6"
-            height="8"
-            fill="#3178c6"
-          />
+          <rect mask="url(#rect-mask)" data-testid="lang-progress" x="0" y="0" width="204.6" height="8" fill="#3178c6"></rect>
         
-          <rect
-            mask="url(#rect-mask)"
-            data-testid="lang-progress"
-            x="204.6"
-            y="0"
-            width="97.65"
-            height="8"
-            fill="#f1e05a"
-          />
+          <rect mask="url(#rect-mask)" data-testid="lang-progress" x="204.6" y="0" width="97.65" height="8" fill="#f1e05a"></rect>
         
-          <rect
-            mask="url(#rect-mask)"
-            data-testid="lang-progress"
-            x="302.25"
-            y="0"
-            width="60.45"
-            height="8"
-            fill="#00ADD8"
-          />
+          <rect mask="url(#rect-mask)" data-testid="lang-progress" x="302.25" y="0" width="60.45" height="8" fill="#00ADD8"></rect>
         
-          <rect
-            mask="url(#rect-mask)"
-            data-testid="lang-progress"
-            x="362.7"
-            y="0"
-            width="51.15"
-            height="8"
-            fill="#dea584"
-          />
+          <rect mask="url(#rect-mask)" data-testid="lang-progress" x="362.7" y="0" width="51.15" height="8" fill="#dea584"></rect>
         
-          <rect
-            mask="url(#rect-mask)"
-            data-testid="lang-progress"
-            x="413.84999999999997"
-            y="0"
-            width="32.55"
-            height="8"
-            fill="#cb171e"
-          />
+          <rect mask="url(#rect-mask)" data-testid="lang-progress" x="413.84999999999997" y="0" width="32.55" height="8" fill="#cb171e"></rect>
         
-          <rect
-            mask="url(#rect-mask)"
-            data-testid="lang-progress"
-            x="446.4"
-            y="0"
-            width="18.6"
-            height="8"
-            fill="#858585"
-          />
+          <rect mask="url(#rect-mask)" data-testid="lang-progress" x="446.4" y="0" width="18.6" height="8" fill="#858585"></rect>
         
       
     <g transform="translate(25, 25)">
-      <circle cx="5" cy="6" r="5" fill="#3178c6" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+      <circle cx="5" cy="6" r="5" fill="#3178c6"></circle>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
         TypeScript - 14 hrs 20 mins
       </text>
     </g>
   
     <g transform="translate(230, 25)">
-      <circle cx="5" cy="6" r="5" fill="#f1e05a" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+      <circle cx="5" cy="6" r="5" fill="#f1e05a"></circle>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
         JavaScript - 6 hrs 45 mins
       </text>
     </g>
   
     <g transform="translate(25, 50)">
-      <circle cx="5" cy="6" r="5" fill="#00ADD8" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+      <circle cx="5" cy="6" r="5" fill="#00ADD8"></circle>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
         Go - 4 hrs 10 mins
       </text>
     </g>
   
     <g transform="translate(230, 50)">
-      <circle cx="5" cy="6" r="5" fill="#dea584" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+      <circle cx="5" cy="6" r="5" fill="#dea584"></circle>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
         Rust - 3 hrs 30 mins
       </text>
     </g>
   
     <g transform="translate(25, 75)">
-      <circle cx="5" cy="6" r="5" fill="#cb171e" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+      <circle cx="5" cy="6" r="5" fill="#cb171e"></circle>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
         YAML - 2 hrs 15 mins
       </text>
     </g>
   
     <g transform="translate(230, 75)">
-      <circle cx="5" cy="6" r="5" fill="#858585" />
-      <text data-testid="lang-name" x="15" y="10" class='lang-name'>
+      <circle cx="5" cy="6" r="5" fill="#858585"></circle>
+      <text data-testid="lang-name" x="15" y="10" class="lang-name">
         Other - 1 hr 20 mins
       </text>
     </g>
