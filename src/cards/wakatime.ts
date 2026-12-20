@@ -48,8 +48,9 @@ const noCodingActivityNode = ({
   color: string;
   text: string;
 }) => {
+  const safeColor = escapeCSSValue(color);
   return `
-    <text x="25" y="11" class="stat bold" fill="${color}">${text}</text>
+    <text x="25" y="11" class="stat bold" fill="${safeColor}">${text}</text>
   `;
 };
 
