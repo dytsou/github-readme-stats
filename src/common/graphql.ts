@@ -20,7 +20,7 @@ const throwIfGraphQLErrors = (
   res: GitHubResponse | null | undefined,
   fallbackMessage?: string,
 ) => {
-  if (!res?.data?.errors) {
+  if (!res?.data?.errors?.length) {
     return;
   }
 
