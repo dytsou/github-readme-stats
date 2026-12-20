@@ -65,7 +65,7 @@ const resolveHeatmapLevels = (heatmapColors: string | string[] | undefined) => {
  * Renders a GitHub-style contribution heatmap card.
  *
  * @param {ContributionsData} data Contribution calendar payload.
- * @param {Record<string, any>} options Card styling and color options.
+ * @param options Card styling and color options.
  * @returns {string} SVG markup.
  */
 const renderHeatmapCard = (

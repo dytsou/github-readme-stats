@@ -1,3 +1,5 @@
+import { flattenQuery } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
 // @ts-check
 
 import { guardAccessJson } from "../src/common/access.js";
@@ -44,7 +46,7 @@ const normalizeFormat = (format) => {
 };
 
 // @ts-ignore
-const profileContextHandler = async (req, res) => {
+const profileContextHandler = async (req: HttpRequest, res: HttpResponse) => {
   const {
     username,
     format: rawFormat,
@@ -55,7 +57,7 @@ const profileContextHandler = async (req, res) => {
     size_weight,
     count_weight,
     cache_seconds,
-  } = req.query;
+  } = flattenQuery(req.query);
 
   const format = normalizeFormat(rawFormat);
   if (!format) {

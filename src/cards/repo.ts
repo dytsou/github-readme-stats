@@ -92,7 +92,7 @@ const renderRepoCard = (
   const langName = primaryLanguage?.name || "Unspecified";
   const langColor = primaryLanguage?.color || "#333";
   const descriptionMaxLines = description_lines_count
-    ? clampValue(description_lines_count, 1, DESCRIPTION_MAX_LINES)
+    ? clampValue(Number(description_lines_count), 1, DESCRIPTION_MAX_LINES)
     : DESCRIPTION_MAX_LINES;
 
   const desc = parseEmojis(description || "No description provided");
@@ -102,7 +102,7 @@ const renderRepoCard = (
     descriptionMaxLines,
   );
   const descriptionLinesCount = description_lines_count
-    ? clampValue(description_lines_count, 1, DESCRIPTION_MAX_LINES)
+    ? clampValue(Number(description_lines_count), 1, DESCRIPTION_MAX_LINES)
     : multiLineDescription.length;
 
   const descriptionSvg = multiLineDescription

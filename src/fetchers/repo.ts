@@ -1,3 +1,4 @@
+import type { RepositoryData } from "./types.js";
 // @ts-check
 
 import { MissingParamError } from "../common/error.js";
@@ -7,12 +8,17 @@ import { retryer } from "../common/retryer.js";
 /**
  * Repo data fetcher.
  *
- * @param {Record<string, any>} variables Fetcher variables.
+ * @param variables Fetcher variables.
  * @param {string} token GitHub token.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} The response.
  */
+type RepoPayload = {
+  user: { repository: RepositoryData | null } | null;
+  organization: { repository: RepositoryData | null } | null;
+};
+
 const fetcher = (variables: Record<string, unknown>, token: string) => {
-  return request(
+  return request<RepoPayload>(
     {
       query: `
       fragment RepoInfo on Repository {

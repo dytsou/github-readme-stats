@@ -114,7 +114,7 @@ export const svgErrorResponse = (
 /**
  * Creates a mock Express response object that works with Hono context.
  *
- * @returns {any} Mock Express response object
+ * @returns Mock Express response object
  */
 export function createMockResponse(): MockResponse {
   const headers: Record<string, string | number | string[] | undefined> = {};
@@ -148,7 +148,7 @@ export function createMockResponse(): MockResponse {
  * Creates a mock Express request object from Hono context.
  *
  * @param {import('hono').Context} c Hono context
- * @returns {any} Mock Express request object
+ * @returns Mock Express request object
  */
 export function createMockRequest(c: Context): HttpRequest {
   return {
@@ -159,7 +159,7 @@ export function createMockRequest(c: Context): HttpRequest {
 /**
  * Builds a fallback Response when the adapter cannot reconstruct one.
  *
- * @param {any} res Mock Express response.
+ * @param res Mock Express response.
  * @returns {Response} Hono-compatible response.
  */
 const buildFallbackResponse = (res: MockResponse) => {

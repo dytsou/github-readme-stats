@@ -28,12 +28,16 @@ import { request } from "../common/http.js";
 /**
  * Top languages fetcher object.
  *
- * @param {any} variables Fetcher variables.
+ * @param variables Fetcher variables.
  * @param {string} token GitHub token.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} Languages fetcher response.
  */
+type TopLanguagesPayload = {
+  user: { repositories: { nodes: RepoNode[] } } | null;
+};
+
 const fetcher = (variables: Record<string, unknown>, token: string) => {
-  return request(
+  return request<TopLanguagesPayload>(
     {
       query: `
       query userInfo($login: String!) {

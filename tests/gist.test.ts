@@ -88,7 +88,7 @@ describe("Test /api/gist", () => {
         icon_color: "fff",
         text_color: "fff",
         bg_color: "fff",
-        show_owner: true,
+        show_owner: "true",
       },
     };
     const res = {
@@ -113,7 +113,7 @@ describe("Test /api/gist", () => {
           starsCount: gist_data.data.viewer.gist.stargazerCount,
           forksCount: gist_data.data.viewer.gist.forks.totalCount,
         },
-        { ...req.query },
+        { ...req.query, show_owner: true },
       ),
     );
   });

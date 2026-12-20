@@ -11,7 +11,7 @@ import { clampValue } from "./ops.js";
  * Auto layout utility, allows us to layout things vertically or horizontally with
  * proper gaping.
  *
- * @param {Record<string, any>} props Function properties.
+ * @param props Function properties.
  * @param {string[]} props.items Array of items to layout.
  * @param {number} props.gap Gap between items.
  * @param {"column" | "row"=} props.direction Direction to layout items.
@@ -66,7 +66,7 @@ const createLanguageNode = (langName: string, langColor: string) => {
 /**
  * Create a node to indicate progress in percentage along a horizontal line.
  *
- * @param {Record<string, any>} params Object that contains the createProgressNode parameters.
+ * @param params Object that contains the createProgressNode parameters.
  * @param {number} params.x X-axis position.
  * @param {number} params.y Y-axis position.
  * @param {number} params.width Width of progress bar.
@@ -160,10 +160,10 @@ const UPSTREAM_API_ERRORS = new Set([
  * the `message` and `secondaryMessage` parameters using the escape-html library.
  * All user-provided or external data is sanitized before being inserted into the SVG.
  *
- * @param {Record<string, any>} args Function arguments.
+ * @param args Function arguments.
  * @param {string} args.message Main error message (will be HTML-encoded).
  * @param {string} [args.secondaryMessage=""] The secondary error message (will be HTML-encoded).
- * @param {Record<string, any>} [args.renderOptions={}] Render options.
+ * @param [args.renderOptions={}] Render options.
  * @param {string=} args.renderOptions.title_color Card title color.
  * @param {string=} args.renderOptions.text_color Card text color.
  * @param {string=} args.renderOptions.bg_color Card background color.

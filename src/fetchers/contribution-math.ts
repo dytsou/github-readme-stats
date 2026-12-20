@@ -11,6 +11,7 @@ export interface CalendarWeek {
 
 export interface ContributionCalendar {
   weeks: CalendarWeek[];
+  totalContributions: number;
 }
 
 export interface DayCount {
@@ -36,7 +37,9 @@ export interface StreakOptions {
  * @param {{ weeks: { contributionDays: { date: string, contributionCount: number }[] }[] }} calendar GitHub contribution calendar payload.
  * @returns {ContributionDay[]} Days sorted ascending by date.
  */
-const flattenCalendarDays = (calendar: ContributionCalendar): DayCount[] => {
+const flattenCalendarDays = (
+  calendar: Pick<ContributionCalendar, "weeks">,
+): DayCount[] => {
   const days = calendar.weeks.flatMap((week: CalendarWeek) =>
     week.contributionDays.map((day: CalendarDay) => ({
       date: day.date,

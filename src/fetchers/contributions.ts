@@ -1,3 +1,4 @@
+import type { ContributionCalendar } from "./contribution-math.js";
 // @ts-check
 import type { StreakOptions } from "./contribution-math.js";
 
@@ -45,12 +46,18 @@ const GRAPHQL_CONTRIBUTIONS_QUERY = `
 /**
  * GraphQL fetcher for contribution calendar data.
  *
- * @param {Record<string, any>} variables GraphQL variables.
+ * @param variables GraphQL variables.
  * @param {string} token GitHub PAT.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} GraphQL response.
  */
+type ContributionsPayload = {
+  user: {
+    contributionsCollection: { contributionCalendar: ContributionCalendar };
+  } | null;
+};
+
 const fetcher = (variables: Record<string, unknown>, token: string) =>
-  request(
+  request<ContributionsPayload>(
     { query: GRAPHQL_CONTRIBUTIONS_QUERY, variables },
     { Authorization: `bearer ${token}` },
   );

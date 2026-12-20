@@ -99,8 +99,8 @@ describe("Test /api/top-langs", () => {
     const req = {
       query: {
         username: "anuraghazra",
-        hide_title: true,
-        card_width: 100,
+        hide_title: "true",
+        card_width: "100",
         title_color: "fff",
         icon_color: "fff",
         text_color: "fff",

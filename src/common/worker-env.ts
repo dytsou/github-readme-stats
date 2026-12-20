@@ -30,7 +30,7 @@ export function isCloudflareWorkers() {
  * This allows the existing codebase to work with Cloudflare Workers
  * without requiring changes to all files that use process.env.
  *
- * @param {Record<string, any>} env Cloudflare Workers environment object
+ * @param env Cloudflare Workers environment object
  */
 export function setupWorkerEnv(env: Record<string, unknown>) {
   // Copy all env vars to process.env

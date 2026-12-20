@@ -107,7 +107,7 @@ const buildSparklinePoints = (
  * Renders a cumulative repo commit sparkline card.
  *
  * @param {CommitSparklineData} data Daily repo commit history.
- * @param {Record<string, any>} options Card styling and window options.
+ * @param options Card styling and window options.
  * @returns {string} SVG markup.
  */
 const renderSparklineCard = (

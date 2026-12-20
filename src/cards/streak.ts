@@ -17,7 +17,7 @@ const CARD_HEIGHT = 165;
  * Renders a GitHub contribution streak card.
  *
  * @param {ContributionsData | ContributionsData["streak"]} input Full payload or streak stats only.
- * @param {Record<string, any>} options Card styling and visibility options.
+ * @param options Card styling and visibility options.
  * @returns {string} SVG markup.
  */
 const renderStreakCard = (

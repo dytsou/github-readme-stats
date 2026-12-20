@@ -1,4 +1,4 @@
-import type { GitHubResponse } from "../common/http.js";
+import type { GitHubResponse, GraphQLBody } from "../common/http.js";
 // @ts-check
 
 import * as dotenv from "dotenv";
@@ -9,7 +9,7 @@ import { logger } from "../common/log.js";
 import { excludeRepositories } from "../common/envs.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 import { throwIfGraphQLErrors } from "../common/graphql.js";
-import { githubRequest, request } from "../common/http.js";
+import { githubRest, request } from "../common/http.js";
 import { isCloudflareWorkers } from "../common/worker-env.js";
 
 // Only load dotenv if not in Cloudflare Workers (where env vars come from wrangler.toml)
@@ -95,9 +95,33 @@ const GRAPHQL_STATS_QUERY = `
  * @param {string} token GitHub token.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} GitHub response.
  */
+type StatsRepoNode = { name: string; stargazers: { totalCount: number } };
+
+type StatsPayload = {
+  user: {
+    name: string | null;
+    login: string;
+    commits: { totalCommitContributions: number };
+    pullRequests: { totalCount: number };
+    mergedPullRequests: { totalCount: number };
+    reviews: { totalPullRequestReviewContributions: number };
+    openIssues: { totalCount: number };
+    closedIssues: { totalCount: number };
+    repositoryDiscussions: { totalCount: number };
+    repositoryDiscussionComments: { totalCount: number };
+    repositoriesContributedTo: { totalCount: number };
+    repositories: {
+      totalCount: number;
+      nodes: StatsRepoNode[];
+      pageInfo: { hasNextPage: boolean; endCursor: string | null };
+    };
+    followers: { totalCount: number };
+  };
+};
+
 const fetcher = (variables: Record<string, unknown>, token: string) => {
   const query = variables.after ? GRAPHQL_REPOS_QUERY : GRAPHQL_STATS_QUERY;
-  return request(
+  return request<StatsPayload>(
     {
       query,
       variables,
@@ -111,7 +135,7 @@ const fetcher = (variables: Record<string, unknown>, token: string) => {
 /**
  * Fetch stats information for a given username.
  *
- * @param {Record<string, any>} variables Fetcher variables.
+ * @param variables Fetcher variables.
  * @param {string} variables.username GitHub username.
  * @param {boolean} variables.includeMergedPullRequests Include merged pull requests.
  * @param {boolean} variables.includeDiscussions Include discussions.
@@ -134,11 +158,11 @@ const statsFetcher = async ({
   includeDiscussionsAnswers: boolean;
   startTime: string | undefined;
 }) => {
-  let stats: GitHubResponse;
+  let stats: GitHubResponse<GraphQLBody<StatsPayload>>;
   let hasNextPage = true;
-  let endCursor = null;
+  let endCursor: string | null = null;
   while (hasNextPage) {
-    const variables = {
+    const variables: Record<string, unknown> = {
       login: username,
       first: 100,
       after: endCursor,
@@ -178,14 +202,14 @@ const statsFetcher = async ({
 /**
  * Fetch total commits using the REST API.
  *
- * @param {Record<string, any>} variables Fetcher variables.
+ * @param variables Fetcher variables.
  * @param {string} token GitHub token.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} GitHub response.
  *
  * @see https://developer.github.com/v3/search/#search-commits
  */
 const fetchTotalCommits = (variables: { login: string }, token: string) => {
-  return githubRequest("GET /search/commits", {
+  return githubRest<{ total_count: number }>("GET /search/commits", {
     q: `author:${variables.login}`,
     headers: {
       Accept: "application/vnd.github.cloak-preview",
@@ -209,7 +233,7 @@ const totalCommitsFetcher = async (username: string) => {
     throw new Error("Invalid username provided.");
   }
 
-  let res: GitHubResponse;
+  let res: GitHubResponse<{ total_count: number }>;
   try {
     res = await retryer(fetchTotalCommits, { login: username });
   } catch (err) {

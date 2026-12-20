@@ -1,3 +1,7 @@
+import { toOptionalNumber } from "../src/common/api-utils.js";
+import type { TopLangOptions } from "../src/cards/types.js";
+import { flattenQuery } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
 // @ts-check
 
 import { renderTopLanguages } from "../src/cards/top-languages.js";
@@ -31,11 +35,14 @@ const VALID_STATS_FORMATS = new Set(["bytes", "percentages"]);
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function topLangsCardHandler(req, res) {
+export default async function topLangsCardHandler(
+  req: HttpRequest,
+  res: HttpResponse,
+) {
   const {
     username,
     hide,
@@ -47,7 +54,6 @@ export default async function topLangsCardHandler(req, res) {
     bg_color,
     theme,
     cache_seconds,
-    layout,
     langs_count,
     exclude_repo,
     size_weight,
@@ -58,8 +64,9 @@ export default async function topLangsCardHandler(req, res) {
     border_color,
     disable_animations,
     hide_progress,
-    stats_format,
-  } = req.query;
+  } = flattenQuery(req.query);
+  // Read raw: these are validated with typeof checks below, which must see arrays.
+  const { layout, stats_format } = req.query;
 
   const locale = resolveRequestLocale(rawLocale);
 
@@ -125,8 +132,8 @@ export default async function topLangsCardHandler(req, res) {
     const topLangs = await fetchTopLanguages(
       username,
       parseArray(exclude_repo),
-      size_weight,
-      count_weight,
+      toOptionalNumber(size_weight),
+      toOptionalNumber(count_weight),
     );
     const cacheSeconds = resolveCacheSeconds({
       requested: Number.parseInt(cache_seconds, 10),
@@ -148,13 +155,13 @@ export default async function topLangsCardHandler(req, res) {
       bg_color: colorOptions.bg_color,
       // @ts-ignore - validateTheme returns a validated theme name
       theme: colorOptions.theme,
-      layout,
+      layout: layout as TopLangOptions["layout"], // validated above
       langs_count,
       border_color: colorOptions.border_color,
       locale,
       disable_animations: parseBoolean(disable_animations),
       hide_progress: parseBoolean(hide_progress),
-      stats_format,
+      stats_format: stats_format as TopLangOptions["stats_format"], // validated above
     };
     applyOptionalBorderRadius(renderOptions, border_radius);
 

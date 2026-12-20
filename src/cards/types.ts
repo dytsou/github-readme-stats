@@ -28,13 +28,13 @@ export type StatCardOptions = CommonOptions & {
   number_precision: number;
   ring_color: string;
   text_bold: boolean;
-  rank_icon: RankIcon;
+  rank_icon: RankIcon | (string & {}); // unknown values fall back to the default icon
   show: string[];
 };
 
 export type RepoCardOptions = CommonOptions & {
   show_owner: boolean;
-  description_lines_count: number;
+  description_lines_count: number | string;
 };
 
 export type TopLangOptions = CommonOptions & {
@@ -43,7 +43,7 @@ export type TopLangOptions = CommonOptions & {
   hide: string[];
   layout: "compact" | "normal" | "donut" | "donut-vertical" | "pie";
   custom_title: string;
-  langs_count: number;
+  langs_count: number | string;
   disable_animations: boolean;
   hide_progress: boolean;
   stats_format: "percentages" | "bytes";
@@ -57,7 +57,7 @@ export type WakaTimeOptions = CommonOptions & {
   hide_progress: boolean;
   custom_title: string;
   layout: "compact" | "normal";
-  langs_count: number;
+  langs_count: number | string;
   display_format: "time" | "percent";
   disable_animations: boolean;
 };

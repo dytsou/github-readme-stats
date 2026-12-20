@@ -1,3 +1,4 @@
+import type { HttpRequest, HttpResponse } from "../../src/common/http-types.js";
 // @ts-check
 
 /**
@@ -53,7 +54,6 @@ const getAllPATs = () => getGitHubPatKeys();
  */
 
 /**
- * @typedef {Record<string, any>} PATDetails
  * @property {string} status - The PAT status.
  * @property {number} [remaining] - Remaining API calls.
  * @property {string} [resetIn] - Time until rate limit reset.
@@ -61,7 +61,6 @@ const getAllPATs = () => getGitHubPatKeys();
  */
 
 /**
- * @typedef {Record<string, any>} PATInfo
  * @property {string[]} validPATs - List of valid PATs.
  * @property {string[]} expiredPATs - List of expired PATs.
  * @property {string[]} exhaustedPATs - List of rate-limited PATs.
@@ -127,7 +126,7 @@ const recordPatResponse = (details, pat, response) => {
  *
  * @param {Record<string, PATDetails>} details - Accumulated PAT details.
  * @param {string} pat - PAT environment variable name.
- * @param {any} err - Caught error.
+ * @param err - Caught error.
  * @returns {void}
  */
 const recordPatFailure = (details, pat, err) => {
@@ -202,11 +201,14 @@ const getPATInfo = async (fetcher, variables) => {
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function patInfoHandler(_req, res) {
+export default async function patInfoHandler(
+  _req: HttpRequest,
+  res: HttpResponse,
+) {
   setJsonContentType(res);
 
   try {

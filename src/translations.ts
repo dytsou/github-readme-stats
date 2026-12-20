@@ -5,10 +5,10 @@ import { encodeHTML } from "./common/html.js";
 /**
  * Retrieves stat card labels in the available locales.
  *
- * @param {Record<string, any>} props Function arguments.
+ * @param props Function arguments.
  * @param {string} props.name The name of the locale.
  * @param {string} props.apostrophe Whether to use apostrophe or not.
- * @returns {Record<string, any>} The locales object.
+ * @returns The locales object.
  *
  * @see https://www.andiamo.co.uk/resources/iso-language-codes/ for language codes.
  */

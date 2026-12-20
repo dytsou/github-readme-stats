@@ -1,3 +1,5 @@
+import { flattenQuery } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
 // @ts-check
 
 import { renderGistCard } from "../src/cards/gist.js";
@@ -21,11 +23,14 @@ import { fetchGist } from "../src/fetchers/gist.js";
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function gistCardHandler(req, res) {
+export default async function gistCardHandler(
+  req: HttpRequest,
+  res: HttpResponse,
+) {
   const {
     id,
     title_color,
@@ -39,7 +44,7 @@ export default async function gistCardHandler(req, res) {
     border_color,
     show_owner,
     hide_border,
-  } = req.query;
+  } = flattenQuery(req.query);
 
   const locale = resolveRequestLocale(rawLocale);
 

@@ -20,7 +20,6 @@ import { isLocaleAvailable } from "../translations.js";
 import githubUsernameRegex from "github-username-regex";
 
 /**
- * @typedef {Record<string, any>} ColorOptions
  * @property {string|undefined} title_color
  * @property {string|undefined} text_color
  * @property {string|undefined} bg_color
@@ -31,7 +30,6 @@ import githubUsernameRegex from "github-username-regex";
  */
 
 /**
- * @typedef {Record<string, any>} RawColorParams
  * @property {string} [title_color]
  * @property {string} [text_color]
  * @property {string} [bg_color]
@@ -67,8 +65,7 @@ const createValidatedColorOptions = ({
 });
 
 /**
- * @typedef {Record<string, any>} ErrorResponseOptions
- * @property {any} res - Express response object.
+ * @property res - Express response object.
  * @property {Error|unknown} error - The error that occurred.
  * @property {ColorOptions} colorOptions - Validated color options for error card styling.
  */
@@ -120,7 +117,7 @@ const sanitizeErrorMessage = (message: string) => {
  * Centralizes error handling logic to ensure consistent behavior across all API endpoints.
  *
  * @param {ErrorResponseOptions} options - Error handling options.
- * @returns {any} The response result.
+ * @returns The response result.
  */
 const handleApiError = ({
   res,
@@ -162,8 +159,7 @@ const handleApiError = ({
 };
 
 /**
- * @typedef {Record<string, any>} ValidationErrorOptions
- * @property {any} res - Express response object.
+ * @property res - Express response object.
  * @property {string} message - Primary error message.
  * @property {string} [secondaryMessage] - Secondary error message.
  * @property {ColorOptions} colorOptions - Validated color options for error card styling.
@@ -174,7 +170,7 @@ const handleApiError = ({
  * Used for parameter validation failures before main processing.
  *
  * @param {ValidationErrorOptions} options - Validation error options.
- * @returns {any} The response result.
+ * @returns The response result.
  */
 const sendValidationError = ({
   res,
@@ -199,7 +195,7 @@ const sendValidationError = ({
 /**
  * Sets the standard SVG content type header.
  *
- * @param {any} res - Express response object.
+ * @param res - Express response object.
  */
 const setSvgContentType = (res: HttpResponse) => {
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
@@ -208,7 +204,7 @@ const setSvgContentType = (res: HttpResponse) => {
 /**
  * Sets the standard JSON content type header.
  *
- * @param {any} res - Express response object.
+ * @param res - Express response object.
  */
 const setJsonContentType = (res: HttpResponse) => {
   res.setHeader("Content-Type", "application/json");
@@ -217,7 +213,7 @@ const setJsonContentType = (res: HttpResponse) => {
 /**
  * Sets the standard plain-text content type header.
  *
- * @param {any} res - Express response object.
+ * @param res - Express response object.
  */
 const setTextContentType = (res: HttpResponse) => {
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -292,10 +288,10 @@ const mapJsonApiError = (error: unknown) => {
 /**
  * Handles JSON API errors with cache headers and a structured response body.
  *
- * @param {Record<string, any>} options - Error handling options.
- * @param {any} options.res - Express response object.
+ * @param options - Error handling options.
+ * @param options.res - Express response object.
  * @param {Error|unknown} options.error - The error that occurred.
- * @returns {any} The response result.
+ * @returns The response result.
  */
 const handleJsonApiError = ({
   res,
@@ -314,11 +310,11 @@ const handleJsonApiError = ({
 /**
  * Sends a JSON validation error response.
  *
- * @param {Record<string, any>} options - Validation error options.
- * @param {any} options.res - Express response object.
+ * @param options - Validation error options.
+ * @param options.res - Express response object.
  * @param {string} options.code - Machine-readable error code.
  * @param {string} options.message - Human-readable error message.
- * @returns {any} The response result.
+ * @returns The response result.
  */
 const sendJsonValidationError = ({
   res,
@@ -361,11 +357,11 @@ const sanitizeGithubUsername = (username: unknown) => {
 /**
  * Sends a validation error when the provided GitHub username is invalid.
  *
- * @param {Record<string, any>} options - Validation options.
- * @param {any} options.res - Express response object.
+ * @param options - Validation options.
+ * @param options.res - Express response object.
  * @param {unknown} options.username - Raw username from the request query.
  * @param {ColorOptions} options.colorOptions - Validated color options.
- * @returns {any|undefined} Response result when invalid; otherwise undefined.
+ * @returns Response result when invalid; otherwise undefined.
  */
 const sendInvalidGithubUsernameError = ({
   res,
@@ -456,11 +452,11 @@ const applyOptionalBorderRadius = (
 /**
  * Prepare a username-based SVG card request: content-type, colors, username, access.
  *
- * @param {Record<string, any>} options Preparation options.
- * @param {any} options.res Express response object.
+ * @param options Preparation options.
+ * @param options.res Express response object.
  * @param {unknown} options.username Raw username from the query string.
  * @param {RawColorParams} options.colorParams Raw color query parameters.
- * @returns {{ ok: true, colorOptions: ColorOptions, safeUsername: string } | { ok: false, result: any }} Prepared access context or early response.
+ * @returns Prepared access context or early response.
  */
 const prepareUsernameSvgAccess = ({
   res,
@@ -512,3 +508,36 @@ export {
   applyOptionalBorderRadius,
   prepareUsernameSvgAccess,
 };
+
+/**
+ * Express gives a repeated query param as an array. The card code has always
+ * coerced such values with String(), so do that once here. Handlers then see
+ * plain strings and behave the same as before.
+ *
+ * @param query The raw `req.query` object.
+ * @returns The same keys, with each defined value coerced to a string.
+ */
+const flattenQuery = (
+  query: Record<string, string | string[] | undefined>,
+): Record<string, string | undefined> =>
+  Object.fromEntries(
+    Object.entries(query).map(([key, value]) => [
+      key,
+      value === undefined ? undefined : String(value),
+    ]),
+  );
+
+export { flattenQuery };
+
+/**
+ * Query weights and counts arrive as strings. `**` and similar operators coerce
+ * them with Number(), so do that explicitly. `undefined` stays `undefined` so
+ * the fetcher's default still applies.
+ *
+ * @param value A raw query value.
+ * @returns The value as a number, or undefined when it was absent.
+ */
+const toOptionalNumber = (value: string | undefined): number | undefined =>
+  value === undefined ? undefined : Number(value);
+
+export { toOptionalNumber };

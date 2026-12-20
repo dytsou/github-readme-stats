@@ -39,7 +39,7 @@ const fallbackColor = (
   color: string | undefined,
   fallbackColor: string | string[],
 ) => {
-  let gradient = null;
+  let gradient: string[] | null = null;
 
   const colors = color ? color.split(",") : [];
   if (colors.length > 1 && isValidGradient(colors)) {
@@ -66,7 +66,7 @@ const fallbackColor = (
 /**
  * Returns theme based colors with proper overrides and defaults.
  *
- * @param {Record<string, any>} args Function arguments.
+ * @param args Function arguments.
  * @param {string=} args.title_color Card title color.
  * @param {string=} args.text_color Card text color.
  * @param {string=} args.icon_color Card icon color.

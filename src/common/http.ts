@@ -4,12 +4,23 @@ import { request as octokitRequest } from "@octokit/request";
 // default Fetch cache mode when a subrequest is made.
 const cloudflareFetchOptions: RequestInit = { cache: "no-store" };
 
-export interface GitHubResponse {
+export interface GraphQLErrorItem {
+  message: string;
+  type?: string;
+}
+
+/** A GraphQL response body: `data` holds the caller's payload, `errors` any failures. */
+export interface GraphQLBody<T> {
+  data?: T;
+  errors?: GraphQLErrorItem[];
+}
+
+/** Response from GitHub. `T` is the body shape, which each caller names. */
+export interface GitHubResponse<T = unknown> {
   status: number;
   url?: string;
   headers: Record<string, string | number | string[] | undefined>;
-  // biome-ignore lint/suspicious/noExplicitAny: GraphQL payload shape is modeled per fetcher; tightening it is the next step.
-  data: any;
+  data: T;
 }
 
 export type GithubRequestFn = (
@@ -31,16 +42,38 @@ const githubRequest = octokitRequest.defaults({
 }) as unknown as GithubRequestFn;
 
 /**
- * Send GraphQL request to GitHub API.
+ * Send a GraphQL request to the GitHub API.
+ *
+ * The response body is GitHub's GraphQL result. GitHub's schema defines its
+ * shape, so each caller names the payload type `T` and the cast happens here,
+ * once, at this boundary.
  *
  * @param data GraphQL body (`query`, `variables`).
  * @param headers Request headers.
- * @returns Request response.
+ * @returns Request response with the GraphQL body typed as `T`.
  */
-const request = (
+const request = <T = unknown>(
   data: Record<string, unknown>,
   headers: Record<string, string>,
-): Promise<GitHubResponse> =>
-  githubRequest("POST /graphql", { ...data, headers });
+): Promise<GitHubResponse<GraphQLBody<T>>> =>
+  githubRequest("POST /graphql", { ...data, headers }) as Promise<
+    GitHubResponse<GraphQLBody<T>>
+  >;
 
 export { cloudflareFetchOptions, githubRequest, request };
+
+/**
+ * Send a REST request to the GitHub API. Same boundary as `request`: the caller
+ * names the response body type `T`, and the cast happens once, here.
+ *
+ * @param route Octokit route, such as "GET /search/commits".
+ * @param parameters Route parameters, including `headers`.
+ * @returns Response with the body typed as `T`.
+ */
+const githubRest = <T>(
+  route: string,
+  parameters: Record<string, unknown>,
+): Promise<GitHubResponse<T>> =>
+  githubRequest(route, parameters) as Promise<GitHubResponse<T>>;
+
+export { githubRest };

@@ -14,8 +14,8 @@ import { fetchContributions } from "../fetchers/contributions.js";
 /**
  * Builds render options from validated colors and query params.
  *
- * @param {Record<string, any>} colorOptions Validated theme and color overrides.
- * @param {Record<string, any>} query Request query parameters.
+ * @param colorOptions Validated theme and color overrides.
+ * @param query Request query parameters.
  * @returns {Record<string, unknown>} Options passed to card renderers.
  */
 const buildContributionRenderOptions = (
@@ -66,7 +66,7 @@ const buildContributionRenderOptions = (
 };
 
 /**
- * @param {Record<string, any>} query Request query parameters.
+ * @param query Request query parameters.
  * @returns {import("../fetchers/contributions.js").FetchContributionsOptions} Streak-specific fetch options.
  */
 const streakFetchOptions = (query: HttpRequest["query"]) => ({
@@ -76,11 +76,11 @@ const streakFetchOptions = (query: HttpRequest["query"]) => ({
 /**
  * Creates an Express handler for contribution calendar cards.
  *
- * @param {Record<string, any>} config Handler configuration.
+ * @param config Handler configuration.
  * @param {string} config.cacheKey Cache TTL key from CACHE_TTL.
  * @param {(data: import("../fetchers/contributions.js").ContributionsData, options: object) => string} config.render Card renderer.
  * @param {(query: object) => import("../fetchers/contributions.js").FetchContributionsOptions} [config.getFetchOptions] Optional fetch option mapper.
- * @returns {(req: any, res: any) => Promise<any>} Express request handler.
+ * @returns Express request handler.
  */
 const createContributionHandler =
   ({

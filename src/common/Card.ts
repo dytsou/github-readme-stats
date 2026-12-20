@@ -23,14 +23,14 @@ class Card {
   /**
    * Creates a new card instance.
    *
-   * @param {Record<string, any>} args Card arguments.
+   * @param args Card arguments.
    * @param {number=} args.width Card width.
    * @param {number=} args.height Card height.
    * @param {number=} args.border_radius Card border radius.
    * @param {string=} args.customTitle Card custom title.
    * @param {string=} args.defaultTitle Card default title.
    * @param {string=} args.titlePrefixIcon Card title prefix icon.
-   * @param {Record<string, any>} [args.colors={}] Card colors arguments.
+   * @param [args.colors={}] Card colors arguments.
    * @param {string=} args.colors.titleColor Card title color.
    * @param {string=} args.colors.textColor Card text color.
    * @param {string=} args.colors.iconColor Card icon color.
@@ -79,7 +79,7 @@ class Card {
   }
 
   /**
-   * @param {Record<string, any>} props The props object.
+   * @param props The props object.
    * @param {string} props.title Accessibility title.
    * @param {string} props.desc Accessibility description.
    * @returns {void}
