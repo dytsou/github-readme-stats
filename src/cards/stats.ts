@@ -380,10 +380,13 @@ const resolveStatsCardWidth = (
   defaultCardWidth: number,
   minCardWidth: number,
 ) => {
+  const requested = Number(card_width);
   const width =
-    card_width === undefined || card_width === null || Number.isNaN(card_width)
+    card_width === undefined ||
+    card_width === null ||
+    !Number.isFinite(requested)
       ? defaultCardWidth
-      : card_width;
+      : requested;
   if (width < minCardWidth) {
     return minCardWidth;
   }
