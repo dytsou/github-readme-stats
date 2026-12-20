@@ -1,3 +1,5 @@
+import { flattenQuery } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
 // @ts-check
 
 import { renderStatsCard } from "../src/cards/stats.js";
@@ -19,11 +21,14 @@ import { fetchStats } from "../src/fetchers/stats.js";
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function statsCardHandler(req, res) {
+export default async function statsCardHandler(
+  req: HttpRequest,
+  res: HttpResponse,
+) {
   const {
     username,
     hide,
@@ -53,7 +58,7 @@ export default async function statsCardHandler(req, res) {
     border_color,
     rank_icon,
     show,
-  } = req.query;
+  } = flattenQuery(req.query);
 
   const locale = resolveRequestLocale(rawLocale);
   const access = prepareUsernameSvgAccess({

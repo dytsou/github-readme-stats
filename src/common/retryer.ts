@@ -1,4 +1,4 @@
-import type { GitHubResponse } from "./http.js";
+import type { GitHubResponse, GraphQLErrorItem } from "./http.js";
 // @ts-check
 
 import { CustomError } from "./error.js";
@@ -16,26 +16,25 @@ const RETRIES = getRetries();
 
 /**
  * @typedef {import("./http.js").GitHubResponse} GitHubResponse GitHub response.
- * @typedef {(variables: any, token: string, retriesForTests?: number) => Promise<GitHubResponse>} FetcherFunction Fetcher function.
  */
 
 /**
  * Try to execute the fetcher function until it succeeds or the max number of retries is reached.
  *
  * @param {FetcherFunction} fetcher The fetcher function.
- * @param {any} variables Object with arguments to pass to the fetcher function.
+ * @param variables Object with arguments to pass to the fetcher function.
  * @param {number} retries How many times to retry.
  * @returns {Promise<GitHubResponse>} The response from the fetcher function.
  */
-const retryer = async (
+const retryer = async <T = unknown>(
   fetcher: (
     variables: Record<string, unknown>,
     token: string,
     retries?: number,
-  ) => Promise<GitHubResponse>,
+  ) => Promise<GitHubResponse<T>>,
   variables: Record<string, unknown>,
   retries = 0,
-): Promise<GitHubResponse> => {
+): Promise<GitHubResponse<T>> => {
   const maxRetries = getRetries();
 
   if (!maxRetries) {
@@ -61,7 +60,10 @@ const retryer = async (
 
     // react on both type and message-based rate-limit signals.
     // https://github.com/anuraghazra/github-readme-stats/issues/4425
-    const errors = response?.data?.errors;
+    // REST bodies have no `errors` field, so this reads undefined for them.
+    const errors = (
+      response?.data as { errors?: GraphQLErrorItem[] } | undefined
+    )?.errors;
     const errorType = errors?.[0]?.type;
     const errorMsg = errors?.[0]?.message || "";
     const isRateLimited =

@@ -6,7 +6,6 @@ export interface HttpResponse {
   setHeader(name: string, value: string | number | readonly string[]): unknown;
   set?(name: string, value: string): unknown;
   send(body?: unknown): unknown;
-  status(code: number): HttpResponse;
   statusCode?: number;
   headersSent?: boolean;
 }

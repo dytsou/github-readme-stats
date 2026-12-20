@@ -12,9 +12,9 @@ class I18n {
   /**
    * Constructor.
    *
-   * @param {Record<string, any>} options Options.
+   * @param options Options.
    * @param {string=} options.locale Locale.
-   * @param {any} options.translations Translations.
+   * @param options.translations Translations.
    */
   constructor({
     locale,

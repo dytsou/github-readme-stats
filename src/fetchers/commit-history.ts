@@ -1,3 +1,4 @@
+import type { DayCount } from "./contribution-math.js";
 // @ts-check
 
 export interface FetchRepoCommitHistoryOptions {
@@ -96,7 +97,7 @@ const parseWindowDays = (rawDays: unknown) => {
  */
 const aggregateCommitDatesByDay = (committedDates: string[]) => {
   /** @type {Map<string, number>} */
-  const byDay = new Map();
+  const byDay = new Map<string, number>();
   for (const iso of committedDates) {
     const day = iso.slice(0, 10);
     byDay.set(day, (byDay.get(day) ?? 0) + 1);
@@ -116,7 +117,7 @@ const fillDailyCommitSeries = (
   toDate: string,
 ) => {
   /** @type {ContributionDay[]} */
-  const days = [];
+  const days: DayCount[] = [];
   let cursorMs = new Date(`${fromDate}T12:00:00Z`).getTime();
   const endMs = new Date(`${toDate}T12:00:00Z`).getTime();
   const dayMs = 86_400_000;
@@ -159,12 +160,14 @@ const computeFetchFromDate = (
 /**
  * GraphQL fetcher for a single repository's commit history page.
  *
- * @param {Record<string, any>} variables GraphQL variables.
+ * @param variables GraphQL variables.
  * @param {string} token GitHub PAT.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} GraphQL response.
  */
+type CommitHistoryPayload = { repository: CommitHistoryRepository | null };
+
 const historyFetcher = (variables: Record<string, unknown>, token: string) =>
-  request(
+  request<CommitHistoryPayload>(
     { query: GRAPHQL_REPO_COMMIT_HISTORY, variables },
     { Authorization: `bearer ${token}` },
   );

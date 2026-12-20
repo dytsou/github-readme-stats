@@ -13,12 +13,12 @@ const BLACKLISTED_MESSAGE = "This username is blacklisted";
 /**
  * Guards access using whitelist/blacklist.
  *
- * @param {Record<string, any>} args The parameters object.
- * @param {any} args.res The response object.
+ * @param args The parameters object.
+ * @param args.res The response object.
  * @param {string} args.id Resource identifier (username or gist id).
  * @param {"username"|"gist"|"wakatime"} args.type The type of identifier.
  * @param {{ title_color?: string, text_color?: string, bg_color?: string, border_color?: string, theme?: string }} args.colors Color options for the error card.
- * @returns {{ isPassed: boolean, result?: any }} The result object indicating success or failure.
+ * @returns The result object indicating success or failure.
  */
 const guardAccess = ({
   res,
@@ -81,11 +81,11 @@ const guardAccess = ({
 /**
  * Guards access for JSON/text API routes.
  *
- * @param {Record<string, any>} args The parameters object.
- * @param {any} args.res The response object.
+ * @param args The parameters object.
+ * @param args.res The response object.
  * @param {string} args.id Resource identifier (username or gist id).
  * @param {"username"|"gist"|"wakatime"} args.type The type of identifier.
- * @returns {{ isPassed: boolean, result?: any }} The result object indicating success or failure.
+ * @returns The result object indicating success or failure.
  */
 const guardAccessJson = ({
   res,

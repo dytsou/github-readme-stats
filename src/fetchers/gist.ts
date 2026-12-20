@@ -31,12 +31,28 @@ query gistInfo($gistName: String!) {
 /**
  * Gist data fetcher.
  *
- * @param {Record<string, any>} variables Fetcher variables.
+ * @param variables Fetcher variables.
  * @param {string} token GitHub token.
  * @returns {Promise<import('../common/http.js').GitHubResponse>} The response.
  */
+type GistPayload = {
+  viewer: {
+    gist: {
+      description: string | null;
+      stargazerCount: number;
+      forks: { totalCount: number };
+      owner: { login: string };
+      files: {
+        name: string;
+        size?: number;
+        language?: { name?: string; color?: string } | null;
+      }[];
+    } | null;
+  };
+};
+
 const fetcher = async (variables: Record<string, unknown>, token: string) => {
-  return await request(
+  return await request<GistPayload>(
     { query: QUERY, variables },
     { Authorization: `token ${token}` },
   );
@@ -104,10 +120,8 @@ const fetchGist = async (id?: string) => {
   }
   const data = res.data.data.viewer.gist;
   return {
-    name: data.files[Object.keys(data.files)[0]].name,
-    nameWithOwner: `${data.owner.login}/${
-      data.files[Object.keys(data.files)[0]].name
-    }`,
+    name: data.files[0].name,
+    nameWithOwner: `${data.owner.login}/${data.files[0].name}`,
     description: data.description,
     language: calculatePrimaryLanguage(data.files),
     starsCount: data.stargazerCount,

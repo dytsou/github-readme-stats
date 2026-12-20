@@ -58,7 +58,7 @@ const LONG_LOCALES = new Set([
 /**
  * Create a stats card text item.
  *
- * @param {Record<string, any>} params Object that contains the createTextNode parameters.
+ * @param params Object that contains the createTextNode parameters.
  * @param {string} params.icon The icon to display.
  * @param {string} params.label The label to display.
  * @param {number} params.value The value to display.
@@ -174,7 +174,7 @@ const getProgressAnimation = ({ progress }: { progress: number }) => {
 /**
  * Retrieves CSS styles for a card.
  *
- * @param {Record<string, any>} colors The colors to use for the card.
+ * @param colors The colors to use for the card.
  * @param {string} colors.titleColor The title color.
  * @param {string} colors.textColor The text color.
  * @param {string} colors.iconColor The icon color.
@@ -291,7 +291,7 @@ const getTotalCommitsYearLabel = (
 /**
  * Builds the optional/extra stats entries controlled by the `show` option.
  *
- * @param {Record<string, any>} args - Stats source values and options.
+ * @param args - Stats source values and options.
  * @returns {Record<string, object>} Extra stats entries to merge into STATS.
  */
 const buildOptionalStatsEntries = ({

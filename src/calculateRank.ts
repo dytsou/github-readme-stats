@@ -22,7 +22,7 @@ function log_normal_cdf(x: number) {
 /**
  * Calculates the users rank.
  *
- * @param {Record<string, any>} params Parameters on which the user's rank depends.
+ * @param params Parameters on which the user's rank depends.
  * @param {boolean} params.all_commits Whether `include_all_commits` was used.
  * @param {number} params.commits Number of commits.
  * @param {number} params.prs The number of pull requests.

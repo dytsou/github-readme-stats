@@ -1,3 +1,5 @@
+import { flattenQuery } from "../../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../../src/common/http-types.js";
 // @ts-check
 
 /**
@@ -41,7 +43,6 @@ const uptimeFetcher = (variables, token) => {
 };
 
 /**
- * @typedef {Record<string, any>} ShieldsResponse
  * @property {number} schemaVersion - Shields.io schema version.
  * @property {string} label - Badge label.
  * @property {"up" | "down"} message - Status message.
@@ -88,12 +89,12 @@ const normalizeResponseType = (type) => {
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function upHandler(req, res) {
-  const responseType = normalizeResponseType(req.query.type);
+export default async function upHandler(req: HttpRequest, res: HttpResponse) {
+  const responseType = normalizeResponseType(flattenQuery(req.query).type);
 
   setJsonContentType(res);
 

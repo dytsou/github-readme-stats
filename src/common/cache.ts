@@ -74,7 +74,7 @@ const CACHE_TTL = {
 /**
  * Resolves the cache seconds based on the requested, default, min, and max values.
  *
- * @param {Record<string, any>} args The parameters object.
+ * @param args The parameters object.
  * @param {number} args.requested The requested cache seconds.
  * @param {number} args.def The default cache seconds.
  * @param {number} args.min The minimum cache seconds.
@@ -111,7 +111,7 @@ const resolveCacheSeconds = ({
 /**
  * Disables caching by setting appropriate headers on the response object.
  *
- * @param {any} res The response object.
+ * @param res The response object.
  */
 const disableCaching = (res: HttpResponse) => {
   // Disable caching for browsers, shared caches/CDNs, and GitHub Camo.
@@ -126,7 +126,7 @@ const disableCaching = (res: HttpResponse) => {
 /**
  * Sets the Cache-Control headers on the response object.
  *
- * @param {any} res The response object.
+ * @param res The response object.
  * @param {number} cacheSeconds The cache seconds to set in the headers.
  */
 const setCacheHeaders = (res: HttpResponse, cacheSeconds: number) => {
@@ -146,7 +146,7 @@ const setCacheHeaders = (res: HttpResponse, cacheSeconds: number) => {
 /**
  * Sets the Cache-Control headers for error responses on the response object.
  *
- * @param {any} res The response object.
+ * @param res The response object.
  */
 const setErrorCacheHeaders = (res: HttpResponse) => {
   const envCacheSeconds = process.env.CACHE_SECONDS

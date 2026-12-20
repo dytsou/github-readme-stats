@@ -1,4 +1,4 @@
-import type { GitHubResponse } from "./http.js";
+import type { GitHubResponse, GraphQLBody } from "./http.js";
 // @ts-check
 
 /**
@@ -17,7 +17,7 @@ import { logger } from "./log.js";
  * @returns {void}
  */
 const throwIfGraphQLErrors = (
-  res: GitHubResponse | null | undefined,
+  res: GitHubResponse<GraphQLBody<unknown>> | null | undefined,
   fallbackMessage?: string,
 ) => {
   if (!res?.data?.errors?.length) {

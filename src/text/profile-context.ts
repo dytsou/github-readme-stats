@@ -93,7 +93,7 @@ const pickStatsFields = (
 /**
  * Builds deterministic prose suitable for LLM context injection.
  *
- * @param {Record<string, any>} args Serializer inputs.
+ * @param args Serializer inputs.
  * @param {string} args.username GitHub username.
  * @param {StatsData} args.stats Stats data.
  * @param {LanguageEntry[]} args.languages Normalized language entries.
@@ -163,7 +163,7 @@ const toProfileProse = ({
 /**
  * Builds the JSON envelope for profile context responses.
  *
- * @param {Record<string, any>} args Serializer inputs.
+ * @param args Serializer inputs.
  * @param {string} args.username GitHub username.
  * @param {StatsData} args.stats Stats data.
  * @param {TopLangData} args.languages Top languages data.

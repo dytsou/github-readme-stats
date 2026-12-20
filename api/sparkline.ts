@@ -1,3 +1,5 @@
+import { flattenQuery } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
 // @ts-check
 
 import { renderSparklineCard } from "../src/cards/sparkline.js";
@@ -19,11 +21,14 @@ import { fetchRepoCommitHistory } from "../src/fetchers/commit-history.js";
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function sparklineCardHandler(req, res) {
+export default async function sparklineCardHandler(
+  req: HttpRequest,
+  res: HttpResponse,
+) {
   const {
     username,
     repo,
@@ -43,7 +48,7 @@ export default async function sparklineCardHandler(req, res) {
     bg_color,
     border_color,
     theme,
-  } = req.query;
+  } = flattenQuery(req.query);
 
   const access = prepareUsernameSvgAccess({
     res,

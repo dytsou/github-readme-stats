@@ -36,7 +36,7 @@ const TOTAL_TEXT_WIDTH = 275;
 /**
  * Creates the no coding activity SVG node.
  *
- * @param {Record<string, any>} props The function properties.
+ * @param props The function properties.
  * @param {string} props.color No coding activity text color.
  * @param {string} props.text No coding activity translated text.
  * @returns {string} No coding activity SVG node string.
@@ -60,7 +60,7 @@ const noCodingActivityNode = ({
 /**
  * Format language value.
  *
- * @param {Record<string, any>} args The function arguments.
+ * @param args The function arguments.
  * @param {WakaTimeLang} args.lang The language object.
  * @param {"time" | "percent"} args.display_format The display format of the language node.
  * @returns {string} The formatted language value.
@@ -80,7 +80,7 @@ const formatLanguageValue = ({
 /**
  * Create compact WakaTime layout.
  *
- * @param {Record<string, any>} args The function arguments.
+ * @param args The function arguments.
  * @param {WakaTimeLang} args.lang The languages array.
  * @param {number} args.x The x position of the language node.
  * @param {number} args.y The y position of the language node.
@@ -115,7 +115,7 @@ const createCompactLangNode = ({
 /**
  * Create WakaTime language text node item.
  *
- * @param {Record<string, any>} args The function arguments.
+ * @param args The function arguments.
  * @param {WakaTimeLang[]} args.langs The language objects.
  * @param {number} args.y The y position of the language node.
  * @param {"time" | "percent"} args.display_format The display format of the language node.
@@ -152,7 +152,7 @@ const createLanguageTextNode = ({
 /**
  * Create WakaTime text item.
  *
- * @param {Record<string, any>} args The function arguments.
+ * @param args The function arguments.
  * @param {string} args.id The id of the text node item.
  * @param {string} args.label The label of the text node item.
  * @param {string} args.value The value of the text node item.
@@ -234,7 +234,7 @@ const recalculatePercentages = (languages: WakaLang[]) => {
 /**
  * Retrieves CSS styles for a card.
  *
- * @param {Record<string, any>} colors The colors to use for the card.
+ * @param colors The colors to use for the card.
  * @param {string} colors.titleColor The title color.
  * @param {string} colors.textColor The text color.
  * @returns {string} Card CSS styles.
@@ -267,7 +267,7 @@ const getStyles = ({
 /**
  * Normalize incoming width (string or number) and clamp to minimum.
  *
- * @param {Record<string, any>} args The function arguments.
+ * @param args The function arguments.
  * @param {WakaTimeOptions["layout"] | undefined} args.layout The incoming layout value.
  * @param {number|undefined} args.value The incoming width value.
  * @returns {number} The normalized width value.
@@ -321,7 +321,7 @@ const getNoCodingActivityText = (stats: WakaInput, i18n: I18n) => {
 /**
  * Renders the compact WakaTime languages layout.
  *
- * @param {Record<string, any>} args - Layout arguments.
+ * @param args - Layout arguments.
  * @returns {{ height: number, finalLayout: string }} Compact layout output.
  */
 const renderWakatimeCompactLayout = ({
@@ -433,7 +433,7 @@ const renderWakatimeCard = (
 
   // Since the percentages are sorted in descending order, we can just
   // slice from the beginning without sorting.
-  languages = languages.slice(0, langs_count);
+  languages = languages.slice(0, Number(langs_count));
   recalculatePercentages(languages);
 
   const i18n = new I18n({
@@ -443,7 +443,7 @@ const renderWakatimeCard = (
 
   const lheight = Number.parseInt(String(line_height), 10);
 
-  const langsCount = clampValue(langs_count, 1, langs_count);
+  const langsCount = clampValue(Number(langs_count), 1, Number(langs_count));
 
   // returns theme based colors with proper overrides and defaults
   const { titleColor, textColor, iconColor, bgColor, borderColor } =

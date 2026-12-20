@@ -191,12 +191,12 @@ const donutCenterTranslation = (totalLangs: number) => {
  */
 const trimTopLanguages = (
   topLangs: TopLangData | Lang[],
-  langs_count?: number,
+  langs_count?: number | string,
   hide?: string[],
 ) => {
   let langs: LangItem[] = Object.values(topLangs);
   const langsToHide: Record<string, boolean> = {};
-  const langsCount = clampValue(langs_count, 1, MAXIMUM_LANGS_COUNT);
+  const langsCount = clampValue(Number(langs_count), 1, MAXIMUM_LANGS_COUNT);
 
   // populate langsToHide map for quick lookup
   // while filtering out
@@ -243,7 +243,7 @@ const getDisplayValue = (
 /**
  * Create progress bar text item for a programming language.
  *
- * @param {Record<string, any>} props Function properties.
+ * @param props Function properties.
  * @param {number} props.width The card width
  * @param {string} props.color Color of the programming language.
  * @param {string} props.name Name of the programming language.
@@ -298,7 +298,7 @@ const createProgressTextNode = ({
 /**
  * Creates compact text item for a programming language.
  *
- * @param {Record<string, any>} props Function properties.
+ * @param props Function properties.
  * @param {Lang} props.lang Programming language object.
  * @param {number} props.totalSize Total size of all languages.
  * @param {boolean=} props.hideProgress Whether to hide percentage.
@@ -338,7 +338,7 @@ const createCompactLangNode = ({
 /**
  * Create compact languages text items for all programming languages.
  *
- * @param {Record<string, any>} props Function properties.
+ * @param props Function properties.
  * @param {Lang[]} props.langs Array of programming languages.
  * @param {number} props.totalSize Total size of all languages.
  * @param {boolean=} props.hideProgress Whether to hide percentage.
@@ -388,7 +388,7 @@ const createLanguageTextNode = ({
 /**
  * Create donut languages text items for all programming languages.
  *
- * @param {Record<string, any>} props Function properties.
+ * @param props Function properties.
  * @param {Lang[]} props.langs Array of programming languages.
  * @param {number} props.totalSize Total size of all languages.
  * @param {string} props.statsFormat Stats format
@@ -815,7 +815,7 @@ const renderDonutLayout = (
 /**
  * Creates the no languages data SVG node.
  *
- * @param {Record<string, any>} props Object with function properties.
+ * @param props Object with function properties.
  * @param {string} props.color No languages data text color.
  * @param {string} props.text No languages data translated text.
  * @param {Layout | undefined} props.layout Card layout.
@@ -840,7 +840,7 @@ const noLanguagesDataNode = ({
 /**
  * Get default languages count for provided card layout.
  *
- * @param {Record<string, any>} props Function properties.
+ * @param props Function properties.
  * @param {Layout=} props.layout Input layout string.
  * @param {boolean=} props.hide_progress Input hide_progress parameter value.
  * @returns {number} Default languages count for input layout.

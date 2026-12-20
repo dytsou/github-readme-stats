@@ -1,3 +1,6 @@
+import type { WakaTimeOptions } from "../src/cards/types.js";
+import { flattenQuery } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
 // @ts-check
 
 import { renderWakatimeCard } from "../src/cards/wakatime.js";
@@ -21,11 +24,14 @@ import { fetchWakatimeStats } from "../src/fetchers/wakatime.js";
 /**
  * Vercel/Express request handler.
  *
- * @param {any} req Request object.
- * @param {any} res Response object.
- * @returns {Promise<any>} Handler result.
+ * @param req Request object.
+ * @param res Response object.
+ * @returns Handler result.
  */
-export default async function wakatimeCardHandler(req, res) {
+export default async function wakatimeCardHandler(
+  req: HttpRequest,
+  res: HttpResponse,
+) {
   const {
     username,
     title_color,
@@ -41,15 +47,15 @@ export default async function wakatimeCardHandler(req, res) {
     hide_progress,
     custom_title,
     locale: rawLocale,
-    layout,
     langs_count,
     hide,
     api_domain,
     border_radius,
     border_color,
-    display_format,
     disable_animations,
-  } = req.query;
+  } = flattenQuery(req.query);
+  // Read raw: these are validated with typeof checks below, which must see arrays.
+  const { layout, display_format } = req.query;
 
   const locale = resolveRequestLocale(rawLocale);
 
@@ -98,12 +104,12 @@ export default async function wakatimeCardHandler(req, res) {
       bg_color: colorOptions.bg_color,
       // @ts-ignore - validateTheme ensures theme is valid ThemeNames
       theme: colorOptions.theme,
-      hide_progress,
+      hide_progress: parseBoolean(hide_progress),
       border_color: colorOptions.border_color,
       locale,
-      layout,
+      layout: layout as WakaTimeOptions["layout"], // validated above
       langs_count,
-      display_format,
+      display_format: display_format as WakaTimeOptions["display_format"], // validated above
       disable_animations: parseBoolean(disable_animations),
     };
     applyOptionalBorderRadius(renderOptions, border_radius, 4.5, 20);

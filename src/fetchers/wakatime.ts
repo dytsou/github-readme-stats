@@ -1,3 +1,4 @@
+import type { WakaTimeData } from "./types.js";
 // @ts-check
 
 import axios from "axios";
@@ -95,7 +96,7 @@ const fetchWakatimeStats = async ({
   const apiUrl = `https://${domain}/api/v1/users/${encodedUsername}/stats?is_including_today=true`;
 
   try {
-    const { data } = await axios.get(apiUrl, {
+    const { data } = await axios.get<{ data: WakaTimeData }>(apiUrl, {
       fetchOptions: cloudflareFetchOptions,
     });
 
