@@ -19,8 +19,6 @@ info:
 servers:
   - url: https://your-instance.workers.dev
     description: Cloudflare Workers instance
-  - url: https://your-instance.example.com
-    description: Worker instance
 
 tags:
   - name: Cards
