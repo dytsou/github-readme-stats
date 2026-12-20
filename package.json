@@ -10,10 +10,17 @@
     "card-generator"
   ],
   "main": "dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "type": "module",
   "exports": {
-    ".": "./dist/src/index.js",
-    "./worker": "./dist/src/worker.js"
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./worker": {
+      "types": "./dist/src/worker.d.ts",
+      "default": "./dist/src/worker.js"
+    }
   },
   "files": [
     "dist",
