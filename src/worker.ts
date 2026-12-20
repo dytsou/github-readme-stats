@@ -1,5 +1,5 @@
 // src/worker.ts
-import { Hono } from "hono";
+import { Hono, type ExecutionContext } from "hono";
 import statsHandler from "../api/index.js";
 import repoCardHandler from "../api/pin.js";
 import topLangsHandler from "../api/top-langs.js";
@@ -39,10 +39,14 @@ const cardRoutes = [
 
 /**
  * Cloudflare Workers entry point
- * @param {import('@cloudflare/workers-types').Env} env Environment variables from Cloudflare
+ * @param env Environment variables from Cloudflare
  */
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(
+    request: Request,
+    env: Record<string, unknown>,
+    ctx: ExecutionContext,
+  ) {
     try {
       setupWorkerEnv(env);
 
