@@ -102,8 +102,8 @@ const cartesianToPolar = (
   x: number,
   y: number,
 ) => {
-  // NOSONAR: Math.hypot differs by one ulp here and shifts rendered coordinates.
-  const radius = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
+  // Math.hypot differs by one ulp here and shifts rendered coordinates.
+  const radius = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2); // NOSONAR
   let angleInDegrees = radiansToDegrees(Math.atan2(y - centerY, x - centerX));
   if (angleInDegrees < 0) {
     angleInDegrees += 360;
