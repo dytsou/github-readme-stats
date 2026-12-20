@@ -19,8 +19,8 @@ info:
 servers:
   - url: https://your-instance.workers.dev
     description: Cloudflare Workers instance
-  - url: https://your-instance.vercel.app
-    description: Vercel instance
+  - url: https://your-instance.example.com
+    description: Your own instance
 
 tags:
   - name: Cards

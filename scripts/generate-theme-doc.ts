@@ -2,8 +2,6 @@ import fs from "node:fs";
 import { themes } from "../themes/index.js";
 
 const TARGET_FILE = "./themes/README.md";
-const REPO_CARD_LINKS_FLAG = "<!-- REPO_CARD_LINKS -->";
-const STAT_CARD_LINKS_FLAG = "<!-- STATS_CARD_LINKS -->";
 
 const STAT_CARD_TABLE_FLAG = "<!-- STATS_CARD_TABLE -->";
 const REPO_CARD_TABLE_FLAG = "<!-- REPO_CARD_TABLE -->";
@@ -14,11 +12,7 @@ const THEME_TEMPLATE = `## Available Themes
 
 With inbuilt themes, you can customize the look of the card without doing any manual customization.
 
-Use \`?theme=THEME_NAME\` parameter like so:
-
-\`\`\`md
-![Anurag's GitHub stats](https://github-readme-stats.vercel.app/api?username=anuraghazra&theme=dark&show_icons=true)
-\`\`\`
+Use the \`?theme=THEME_NAME\` parameter.
 
 ## Stats
 
@@ -35,30 +29,10 @@ ${STAT_CARD_TABLE_FLAG}
 | | | |
 | :--: | :--: | :--: |
 ${REPO_CARD_TABLE_FLAG}
-
-${STAT_CARD_LINKS_FLAG}
-
-${REPO_CARD_LINKS_FLAG}
 `;
 
-const createRepoMdLink = (theme) => {
-  return `\n[${theme}_repo]: https://github-readme-stats.vercel.app/api/pin/?username=anuraghazra&repo=github-readme-stats&cache_seconds=86400&theme=${theme}`;
-};
-const createStatMdLink = (theme) => {
-  return `\n[${theme}]: https://github-readme-stats.vercel.app/api?username=anuraghazra&show_icons=true&hide=contribs,prs&cache_seconds=86400&theme=${theme}`;
-};
-
-const generateLinks = (fn) => {
-  return Object.keys(themes)
-    .map((name) => fn(name))
-    .join("");
-};
-
-const createTableItem = ({ link, label, isRepoCard }) => {
-  if (!link || !label) {
-    return "";
-  }
-  return `\`${label}\` ![${link}][${link}${isRepoCard ? "_repo" : ""}]`;
+const createTableItem = (label) => {
+  return label ? `\`${label}\`` : "";
 };
 
 const generateTable = ({ isRepoCard }) => {
@@ -68,19 +42,11 @@ const generateTable = ({ isRepoCard }) => {
   );
 
   for (let i = 0; i < themesFiltered.length; i += 3) {
-    const one = themesFiltered[i];
-    const two = themesFiltered[i + 1];
-    const three = themesFiltered[i + 2];
+    const one = createTableItem(themesFiltered[i]);
+    const two = createTableItem(themesFiltered[i + 1]);
+    const three = createTableItem(themesFiltered[i + 2]);
 
-    const tableItem1 = createTableItem({ link: one, label: one, isRepoCard });
-    const tableItem2 = createTableItem({ link: two, label: two, isRepoCard });
-    const tableItem3 = createTableItem({
-      link: three,
-      label: three,
-      isRepoCard,
-    });
-
-    rows.push(`| ${tableItem1} | ${tableItem2} | ${tableItem3} |`);
+    rows.push(`| ${one} | ${two} | ${three} |`);
   }
 
   return rows.join("\n");
@@ -89,12 +55,6 @@ const generateTable = ({ isRepoCard }) => {
 const buildReadme = () => {
   return THEME_TEMPLATE.split("\n")
     .map((line) => {
-      if (line.includes(REPO_CARD_LINKS_FLAG)) {
-        return generateLinks(createRepoMdLink);
-      }
-      if (line.includes(STAT_CARD_LINKS_FLAG)) {
-        return generateLinks(createStatMdLink);
-      }
       if (line.includes(REPO_CARD_TABLE_FLAG)) {
         return generateTable({ isRepoCard: true });
       }
