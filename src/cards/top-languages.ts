@@ -829,7 +829,7 @@ const noLanguagesDataNode = ({
   return `
     <text x="${
       layout === "pie" || layout === "donut-vertical" ? CARD_PADDING : 0
-    }" y="11" class="stat bold" fill="${color}">${text}</text>
+    }" y="11" class="stat bold" fill="${escapeCSSValue(color)}">${text}</text>
   `;
 };
 
