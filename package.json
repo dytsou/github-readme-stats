@@ -60,6 +60,7 @@
     "prepack": "pnpm run build",
     "typecheck": "tsc -p tsconfig.json",
     "typecheck:strict": "tsc -p tsconfig.strict.json",
+    "check:consumer-types": "tsx scripts/check-consumer-types.ts",
     "lint": "biome lint --error-on-warnings src api scripts tests themes",
     "bench": "vitest run --config vitest.bench.config.ts",
     "deploy": "tsx scripts/generate-wrangler-config.ts && wrangler deploy",
