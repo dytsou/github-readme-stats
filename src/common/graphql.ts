@@ -12,7 +12,7 @@ import { logger } from "./log.js";
 /**
  * Throw a CustomError when a GitHub GraphQL response contains errors.
  *
- * @param {any} res Axios-like response with `data.errors`.
+ * @param {GitHubResponse} res GitHub response with `data.errors`.
  * @param {string} fallbackMessage Message used when no GraphQL error message exists.
  * @returns {void}
  */
@@ -34,7 +34,7 @@ const throwIfGraphQLErrors = (
   if (res.data.errors[0].message) {
     throw new CustomError(
       wrapTextMultiline(res.data.errors[0].message, 90, 1)[0],
-      res.statusText,
+      CustomError.GRAPHQL_ERROR,
     );
   }
   throw new CustomError(fallbackMessage, CustomError.GRAPHQL_ERROR);
