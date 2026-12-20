@@ -84,6 +84,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@types/escape-html": "^1.0.4",
     "@types/node": "^26.6.12",
+    "@types/sanitize-html": "^2.16.2",
     "@uppercod/css-to-object": "^1.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
@@ -113,12 +114,13 @@
     "escape-html": "^1.0.3",
     "github-username-regex": "^1.0.0",
     "hono": "^5.0.3",
+    "sanitize-html": "^2.19.0",
     "word-wrap": "^1.2.5"
   },
   "lint-staged": {
     "*.{ts,css,md}": "prettier --write"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   }
 }

@@ -1,6 +1,6 @@
 import type { CardColors, CardOptions } from "./card-types.js";
 
-import { encodeHTML, escapeCSSValue } from "./html.js";
+import { encodeHTML, escapeCSSValue, sanitizeSvg } from "./html.js";
 import { flexLayout } from "./render.js";
 
 class Card {
@@ -295,7 +295,7 @@ class Card {
             this.hideTitle ? this.paddingX : this.paddingY + 20
           })"
         >
-          ${body}
+          ${sanitizeSvg(body)}
         </g>
       </svg>
     `;

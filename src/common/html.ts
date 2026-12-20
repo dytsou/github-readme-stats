@@ -1,4 +1,5 @@
 import escapeHtml from "escape-html";
+import sanitizeHtml from "sanitize-html";
 
 /**
  * Encode string as HTML to prevent XSS.
@@ -42,4 +43,94 @@ const escapeCSSValue = (value: string) => {
   return encodeHTML(cssEscaped);
 };
 
-export { encodeHTML, escapeCSSValue };
+/** SVG elements the card renderers emit. */
+const SVG_TAGS = [
+  "circle",
+  "defs",
+  "desc",
+  "g",
+  "line",
+  "linearGradient",
+  "mask",
+  "path",
+  "polyline",
+  "rect",
+  "stop",
+  "style",
+  "svg",
+  "text",
+  "title",
+  "tspan",
+];
+
+/** SVG attributes the card renderers emit. Event handlers and links are never listed. */
+const SVG_ATTRIBUTES = [
+  "alignment-baseline",
+  "aria-hidden",
+  "aria-labelledby",
+  "class",
+  "cx",
+  "cy",
+  "d",
+  "data-testid",
+  "data-view-component",
+  "dominant-baseline",
+  "dx",
+  "dy",
+  "fill",
+  "fill-rule",
+  "gradientTransform",
+  "gradientUnits",
+  "height",
+  "id",
+  "mask",
+  "offset",
+  "points",
+  "r",
+  "role",
+  "rx",
+  "ry",
+  "size",
+  "stop-color",
+  "stroke",
+  "stroke-dasharray",
+  "stroke-dashoffset",
+  "stroke-opacity",
+  "stroke-width",
+  "style",
+  "text-anchor",
+  "transform",
+  "version",
+  "viewBox",
+  "width",
+  "x",
+  "x1",
+  "x2",
+  "xmlns",
+  "y",
+  "y1",
+  "y2",
+];
+
+/**
+ * Keeps only the SVG allowlist, so markup reaching a card body cannot carry
+ * scripts, event handlers or links.
+ * shortcut: the allowlist is hand-maintained, a new SVG attribute is dropped until it is added here.
+ *
+ * @param {string} markup SVG markup built by the card renderers.
+ * @returns {string} The same markup without anything outside the allowlist.
+ */
+const sanitizeSvg = (markup: string) =>
+  sanitizeHtml(markup, {
+    allowedTags: SVG_TAGS,
+    allowedAttributes: { "*": SVG_ATTRIBUTES },
+    // <style> is kept; the renderers escape the CSS values it contains.
+    allowVulnerableTags: true,
+    parser: {
+      xmlMode: true,
+      lowerCaseTags: false,
+      lowerCaseAttributeNames: false,
+    },
+  });
+
+export { encodeHTML, escapeCSSValue, sanitizeSvg };
