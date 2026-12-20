@@ -1,4 +1,3 @@
-type ThemeNames = keyof typeof import("../../themes/index.js");
 type RankIcon = "default" | "github" | "percentile";
 
 export type CommonOptions = {
@@ -6,8 +5,8 @@ export type CommonOptions = {
   icon_color: string;
   text_color: string;
   bg_color: string;
-  theme: ThemeNames;
-  border_radius: number;
+  theme: string;
+  border_radius: number | string;
   border_color: string;
   locale: string;
   hide_border: boolean;
@@ -64,4 +63,25 @@ export type WakaTimeOptions = CommonOptions & {
 
 export type GistCardOptions = CommonOptions & {
   show_owner: boolean;
+};
+
+export type StreakStats = { total: number; current: number; longest: number };
+
+export type StreakCardOptions = CommonOptions & {
+  hide_title: boolean;
+  custom_title: string;
+  hide_total: boolean;
+  hide_current: boolean;
+  hide_longest: boolean;
+  mode: "daily" | "weekly";
+  card_width: number | string;
+};
+
+export type SparklineCardOptions = CommonOptions & {
+  days: number | string;
+  card_width: number | string;
+  card_height: number | string;
+  custom_title: string;
+  hide_title: boolean;
+  disable_animations: boolean;
 };

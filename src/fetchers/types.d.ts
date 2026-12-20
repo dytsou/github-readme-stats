@@ -16,10 +16,10 @@ export type RepositoryData = {
   stargazers: { totalCount: number };
   description: string;
   primaryLanguage: {
-    color: string;
-    id: string;
-    name: string;
-  };
+    color: string | null;
+    id?: string;
+    name: string | null;
+  } | null;
   forkCount: number;
   starCount: number;
 };
