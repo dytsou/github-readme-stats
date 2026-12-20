@@ -8,7 +8,6 @@ This document provides comprehensive documentation for all API endpoints availab
 
 All endpoints are relative to your deployed instance. For example:
 - `https://your-instance.workers.dev/api`
-- `https://your-instance.example.com/api`
 
 ## Response Format
 
