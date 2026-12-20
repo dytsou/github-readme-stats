@@ -880,16 +880,18 @@ const getDefaultLanguagesCountByLayout = ({
  * @returns {number} Resolved card width.
  */
 const resolveTopLanguagesCardWidth = (card_width: number | undefined) => {
-  if (card_width === undefined || card_width === null) {
+  const width = Number(card_width);
+  if (
+    card_width === undefined ||
+    card_width === null ||
+    !Number.isFinite(width)
+  ) {
     return DEFAULT_CARD_WIDTH;
   }
-  if (Number.isNaN(card_width)) {
-    return DEFAULT_CARD_WIDTH;
-  }
-  if (card_width < MIN_CARD_WIDTH) {
+  if (width < MIN_CARD_WIDTH) {
     return MIN_CARD_WIDTH;
   }
-  return card_width;
+  return width;
 };
 
 const renderTopLanguages = (

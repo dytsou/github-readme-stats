@@ -48,7 +48,9 @@ class Card {
     this.width = width;
     this.height = height;
 
-    this.border_radius = border_radius;
+    // render() writes this into rx="..." unescaped, so it must be a number.
+    const radius = Number(border_radius);
+    this.border_radius = Number.isFinite(radius) ? radius : 4.5;
 
     // returns theme based colors with proper overrides and defaults
     this.colors = colors;

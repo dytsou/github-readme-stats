@@ -249,13 +249,18 @@ const buildSparklineCumulativeSeries = (
     return { values: [], windowAdded: 0, baseline: 0 };
   }
 
+  // Counts can arrive as strings from library callers; coerce so sums stay numeric.
+  const countOf = (d: DayCount) => {
+    const c = Number(d.count);
+    return Number.isFinite(c) ? c : 0;
+  };
   const n =
     windowDays != null && Number.isFinite(windowDays) ? windowDays : null;
 
   if (n == null || n >= days.length) {
     let sum = 0;
     const values = days.map((d: DayCount) => {
-      sum += d.count;
+      sum += countOf(d);
       return sum;
     });
     return {
@@ -267,12 +272,12 @@ const buildSparklineCumulativeSeries = (
 
   const before = days.slice(0, days.length - n);
   const window = days.slice(-n);
-  const baseline = before.reduce((s: number, d: DayCount) => s + d.count, 0);
+  const baseline = before.reduce((s: number, d: DayCount) => s + countOf(d), 0);
   let sum = baseline;
   /** @type {number[]} */
   const values = [baseline];
   for (const d of window) {
-    sum += d.count;
+    sum += countOf(d);
     values.push(sum);
   }
   return { values, windowAdded: sum - baseline, baseline };
