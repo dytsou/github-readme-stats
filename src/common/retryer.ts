@@ -25,7 +25,7 @@ const RETRIES = getRetries();
  * @param {FetcherFunction} fetcher The fetcher function.
  * @param {any} variables Object with arguments to pass to the fetcher function.
  * @param {number} retries How many times to retry.
- * @returns {Promise<any>} The response from the fetcher function.
+ * @returns {Promise<GitHubResponse>} The response from the fetcher function.
  */
 const retryer = async (
   fetcher: (
@@ -35,7 +35,7 @@ const retryer = async (
   ) => Promise<GitHubResponse>,
   variables: Record<string, unknown>,
   retries = 0,
-) => {
+): Promise<GitHubResponse> => {
   const maxRetries = getRetries();
 
   if (!maxRetries) {

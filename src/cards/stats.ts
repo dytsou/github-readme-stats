@@ -1,3 +1,4 @@
+import type { StatsInput } from "./types.js";
 import type { StatsData } from "../fetchers/types.js";
 import type { StatCardOptions } from "./types.js";
 // @ts-check
@@ -410,7 +411,7 @@ const createStatsCardI18n = (name: string, locale: string | undefined) => {
 };
 
 const renderStatsCard = (
-  stats: Partial<StatsData>,
+  stats: StatsInput,
   options: Partial<StatCardOptions> = {},
 ) => {
   const {

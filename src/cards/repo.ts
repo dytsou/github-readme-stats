@@ -1,3 +1,4 @@
+import type { RepoCardInput } from "./types.js";
 import type { RepositoryData } from "../fetchers/types.js";
 import type { RepoCardOptions } from "./types.js";
 // @ts-check
@@ -59,7 +60,7 @@ const getBadgeSVG = (label: string, textColor: string) => {
  * @returns {string} Repository card SVG object.
  */
 const renderRepoCard = (
-  repo: Partial<RepositoryData>,
+  repo: RepoCardInput,
   options: Partial<RepoCardOptions> = {},
 ) => {
   const {
