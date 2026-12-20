@@ -7,8 +7,8 @@ import { themes } from "../themes/index.js";
 
 const data_repo = {
   repository: {
-    nameWithOwner: "anuraghazra/convoychat",
-    name: "convoychat",
+    nameWithOwner: "dytsou/example-repo",
+    name: "example-repo",
     description: "Help us take over the world! React + TS + GraphQL Chat App",
     primaryLanguage: {
       color: "#2b7489",
@@ -20,14 +20,24 @@ const data_repo = {
   },
 };
 
+/** Reads the header, description, and icon rules from the rendered card's style block. */
+const getStyles = () => {
+  const stylesObject = cssToObject(document.querySelector("style").innerHTML);
+  return {
+    header: stylesObject[":host"][".header "],
+    description: stylesObject[":host"][".description "],
+    icon: stylesObject[":host"][".icon "],
+  };
+};
+
 describe("Test renderRepoCard", () => {
   it("should render correctly", () => {
     document.body.innerHTML = renderRepoCard(data_repo.repository);
 
     const [header] = document.getElementsByClassName("header");
 
-    expect(header).toHaveTextContent("convoychat");
-    expect(header).not.toHaveTextContent("anuraghazra");
+    expect(header).toHaveTextContent("example-repo");
+    expect(header).not.toHaveTextContent("dytsou");
     expect(document.getElementsByClassName("description")[0]).toHaveTextContent(
       "Help us take over the world! React + TS + GraphQL Chat App",
     );
@@ -47,7 +57,7 @@ describe("Test renderRepoCard", () => {
       show_owner: true,
     });
     expect(document.getElementsByClassName("header")[0]).toHaveTextContent(
-      "anuraghazra/convoychat",
+      "dytsou/example-repo",
     );
   });
 
@@ -125,50 +135,66 @@ describe("Test renderRepoCard", () => {
     );
   });
 
-  it("should render default colors properly", () => {
-    document.body.innerHTML = renderRepoCard(data_repo.repository);
+  it.each([
+    {
+      name: "default colors properly",
+      options: {},
+      expected: {
+        title: "#2f80ed",
+        text: "#434d58",
+        icon: "#586069",
+        bg: "#fffefe",
+      },
+    },
+    {
+      name: "custom colors properly",
+      options: {
+        title_color: "5a0",
+        icon_color: "1b998b",
+        text_color: "9991",
+        bg_color: "252525",
+      },
+      expected: {
+        title: "#5a0",
+        text: "#9991",
+        icon: "#1b998b",
+        bg: "#252525",
+      },
+    },
+    {
+      name: "custom title color with the theme",
+      options: { title_color: "5a0", theme: "radical" },
+      expected: {
+        title: "#5a0",
+        text: `#${themes.radical.text_color}`,
+        icon: `#${themes.radical.icon_color}`,
+        bg: `#${themes.radical.bg_color}`,
+      },
+    },
+    {
+      name: "invalid custom colors with the theme, falling back to default colors",
+      options: {
+        title_color: "invalid color",
+        text_color: "invalid color",
+        theme: "radical",
+      },
+      expected: {
+        title: `#${themes.default.title_color}`,
+        text: `#${themes.default.text_color}`,
+        icon: `#${themes.radical.icon_color}`,
+        bg: `#${themes.radical.bg_color}`,
+      },
+    },
+  ])("should render $name", ({ options, expected }) => {
+    document.body.innerHTML = renderRepoCard(data_repo.repository, options);
+    const styles = getStyles();
 
-    const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
-
-    const headerClassStyles = stylesObject[":host"][".header "];
-    const descClassStyles = stylesObject[":host"][".description "];
-    const iconClassStyles = stylesObject[":host"][".icon "];
-
-    expect(headerClassStyles.fill.trim()).toBe("#2f80ed");
-    expect(descClassStyles.fill.trim()).toBe("#434d58");
-    expect(iconClassStyles.fill.trim()).toBe("#586069");
+    expect(styles.header.fill.trim()).toBe(expected.title);
+    expect(styles.description.fill.trim()).toBe(expected.text);
+    expect(styles.icon.fill.trim()).toBe(expected.icon);
     expect(queryByTestId(document.body, "card-bg")).toHaveAttribute(
       "fill",
-      "#fffefe",
-    );
-  });
-
-  it("should render custom colors properly", () => {
-    const customColors = {
-      title_color: "5a0",
-      icon_color: "1b998b",
-      text_color: "9991",
-      bg_color: "252525",
-    };
-
-    document.body.innerHTML = renderRepoCard(data_repo.repository, {
-      ...customColors,
-    });
-
-    const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
-
-    const headerClassStyles = stylesObject[":host"][".header "];
-    const descClassStyles = stylesObject[":host"][".description "];
-    const iconClassStyles = stylesObject[":host"][".icon "];
-
-    expect(headerClassStyles.fill.trim()).toBe(`#${customColors.title_color}`);
-    expect(descClassStyles.fill.trim()).toBe(`#${customColors.text_color}`);
-    expect(iconClassStyles.fill.trim()).toBe(`#${customColors.icon_color}`);
-    expect(queryByTestId(document.body, "card-bg")).toHaveAttribute(
-      "fill",
-      "#252525",
+      expected.bg,
     );
   });
 
@@ -196,53 +222,6 @@ describe("Test renderRepoCard", () => {
         backgroundElementFill,
       );
     });
-  });
-
-  it("should render custom colors with themes", () => {
-    document.body.innerHTML = renderRepoCard(data_repo.repository, {
-      title_color: "5a0",
-      theme: "radical",
-    });
-
-    const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
-
-    const headerClassStyles = stylesObject[":host"][".header "];
-    const descClassStyles = stylesObject[":host"][".description "];
-    const iconClassStyles = stylesObject[":host"][".icon "];
-
-    expect(headerClassStyles.fill.trim()).toBe("#5a0");
-    expect(descClassStyles.fill.trim()).toBe(`#${themes.radical.text_color}`);
-    expect(iconClassStyles.fill.trim()).toBe(`#${themes.radical.icon_color}`);
-    expect(queryByTestId(document.body, "card-bg")).toHaveAttribute(
-      "fill",
-      `#${themes.radical.bg_color}`,
-    );
-  });
-
-  it("should render custom colors with themes and fallback to default colors if invalid", () => {
-    document.body.innerHTML = renderRepoCard(data_repo.repository, {
-      title_color: "invalid color",
-      text_color: "invalid color",
-      theme: "radical",
-    });
-
-    const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
-
-    const headerClassStyles = stylesObject[":host"][".header "];
-    const descClassStyles = stylesObject[":host"][".description "];
-    const iconClassStyles = stylesObject[":host"][".icon "];
-
-    expect(headerClassStyles.fill.trim()).toBe(
-      `#${themes.default.title_color}`,
-    );
-    expect(descClassStyles.fill.trim()).toBe(`#${themes.default.text_color}`);
-    expect(iconClassStyles.fill.trim()).toBe(`#${themes.radical.icon_color}`);
-    expect(queryByTestId(document.body, "card-bg")).toHaveAttribute(
-      "fill",
-      `#${themes.radical.bg_color}`,
-    );
   });
 
   it("should not render star count or fork count if either of the are zero", () => {
