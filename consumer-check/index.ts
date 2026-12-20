@@ -67,3 +67,5 @@ renderStatsCard(stats, { show_icons: "yes" });
 renderTopLanguages({}, { layout: "grid" });
 // @ts-expect-error str must be a string
 measureText(1, 12);
+// @ts-expect-error the worker context argument is required
+worker.fetch(new Request("https://example.com/"), {});
