@@ -1,5 +1,3 @@
-// @ts-check
-
 import wrap from "word-wrap";
 import { encodeHTML } from "./html.js";
 

@@ -1,14 +1,13 @@
-import { flattenQuery } from "../src/common/api-utils.js";
-import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
-// @ts-check
-
-import { renderRepoCard } from "../src/cards/repo.js";
 import {
+  flattenQuery,
   applyOptionalBorderRadius,
   handleApiError,
   prepareUsernameSvgAccess,
   resolveRequestLocale,
 } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
+
+import { renderRepoCard } from "../src/cards/repo.js";
 import {
   CACHE_TTL,
   resolveCacheSeconds,
@@ -17,7 +16,6 @@ import {
 import { parseBoolean } from "../src/common/ops.js";
 import { fetchRepo } from "../src/fetchers/repo.js";
 
-// @ts-ignore
 /**
  * Vercel/Express request handler.
  *

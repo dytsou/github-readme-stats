@@ -1,5 +1,4 @@
 import type { StreakCardOptions, StreakStats } from "./types.js";
-// @ts-check
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";

@@ -1,14 +1,13 @@
-import { flattenQuery } from "../src/common/api-utils.js";
-import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
-// @ts-check
-
-import { guardAccessJson } from "../src/common/access.js";
 import {
+  flattenQuery,
   handleJsonApiError,
   sendJsonValidationError,
   setJsonContentType,
   setTextContentType,
 } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
+
+import { guardAccessJson } from "../src/common/access.js";
 import {
   CACHE_TTL,
   resolveCacheSeconds,
@@ -45,7 +44,6 @@ const normalizeFormat = (format) => {
   return undefined;
 };
 
-// @ts-ignore
 const profileContextHandler = async (req: HttpRequest, res: HttpResponse) => {
   const {
     username,

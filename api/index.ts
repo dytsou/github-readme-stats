@@ -1,14 +1,13 @@
-import { flattenQuery } from "../src/common/api-utils.js";
-import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
-// @ts-check
-
-import { renderStatsCard } from "../src/cards/stats.js";
 import {
+  flattenQuery,
   applyOptionalBorderRadius,
   handleApiError,
   prepareUsernameSvgAccess,
   resolveRequestLocale,
 } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
+
+import { renderStatsCard } from "../src/cards/stats.js";
 import {
   CACHE_TTL,
   resolveCacheSeconds,
@@ -17,7 +16,6 @@ import {
 import { parseArray, parseBoolean } from "../src/common/ops.js";
 import { fetchStats } from "../src/fetchers/stats.js";
 
-// @ts-ignore
 /**
  * Vercel/Express request handler.
  *

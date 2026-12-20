@@ -1,6 +1,8 @@
-import { flattenQuery } from "../../src/common/api-utils.js";
+import {
+  flattenQuery,
+  setJsonContentType,
+} from "../../src/common/api-utils.js";
 import type { HttpRequest, HttpResponse } from "../../src/common/http-types.js";
-// @ts-check
 
 /**
  * @file Contains a simple cloud function that can be used to check if the PATs are still
@@ -13,7 +15,6 @@ import { request } from "../../src/common/http.js";
 import retryer from "../../src/common/retryer.js";
 import { logger } from "../../src/common/log.js";
 import { encodeHTML } from "../../src/common/html.js";
-import { setJsonContentType } from "../../src/common/api-utils.js";
 
 export const RATE_LIMIT_SECONDS = 60 * 5; // 1 request per 5 minutes
 

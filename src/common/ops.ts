@@ -1,5 +1,3 @@
-// @ts-check
-
 import toEmoji from "emoji-name-map";
 
 /**
@@ -45,8 +43,7 @@ const parseArray = (str: string | undefined) => {
  * @returns {number} The clamped number.
  */
 const clampValue = (number: number, min: number, max: number) => {
-  // @ts-ignore
-  if (Number.isNaN(Number.parseInt(number, 10))) {
+  if (Number.isNaN(Number.parseInt(String(number), 10))) {
     return min;
   }
   return Math.max(min, Math.min(number, max));
@@ -73,11 +70,9 @@ const chunkArray = <T>(arr: T[], perChunk: number) => {
     const chunkIndex = Math.floor(index / perChunk);
 
     if (!resultArray[chunkIndex]) {
-      // @ts-ignore
       resultArray[chunkIndex] = []; // start a new chunk
     }
 
-    // @ts-ignore
     resultArray[chunkIndex].push(item);
 
     return resultArray;

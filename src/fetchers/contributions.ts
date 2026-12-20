@@ -1,17 +1,16 @@
-import type { ContributionCalendar } from "./contribution-math.js";
-// @ts-check
-import type { StreakOptions } from "./contribution-math.js";
+import {
+  type ContributionCalendar,
+  type StreakOptions,
+  computeStreakStats,
+  filterDaysFromYear,
+  flattenCalendarDays,
+} from "./contribution-math.js";
 
 import githubUsernameRegex from "github-username-regex";
 import { CustomError, MissingParamError } from "../common/error.js";
 import { throwIfGraphQLErrors } from "../common/graphql.js";
 import { request } from "../common/http.js";
 import { retryer } from "../common/retryer.js";
-import {
-  computeStreakStats,
-  filterDaysFromYear,
-  flattenCalendarDays,
-} from "./contribution-math.js";
 
 const GRAPHQL_CONTRIBUTIONS_QUERY = `
   query contributionCalendar($login: String!, $from: DateTime) {

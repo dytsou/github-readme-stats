@@ -1,5 +1,4 @@
 import type { CardColors, CardOptions } from "./card-types.js";
-// @ts-check
 
 import { encodeHTML, escapeCSSValue } from "./html.js";
 import { flexLayout } from "./render.js";
@@ -7,18 +6,18 @@ import { flexLayout } from "./render.js";
 class Card {
   width: number;
   height: number;
-  hideBorder: boolean;
-  hideTitle: boolean;
+  hideBorder = false;
+  hideTitle = false;
   border_radius: number | string;
   colors: CardColors;
   title: string;
-  css: string;
-  paddingX: number;
-  paddingY: number;
+  css = "";
+  paddingX = 25;
+  paddingY = 35;
   titlePrefixIcon: string | undefined;
-  animations: boolean;
-  a11yTitle: string;
-  a11yDesc: string;
+  animations = true;
+  a11yTitle = "";
+  a11yDesc = "";
 
   /**
    * Creates a new card instance.
@@ -49,9 +48,6 @@ class Card {
     this.width = width;
     this.height = height;
 
-    this.hideBorder = false;
-    this.hideTitle = false;
-
     this.border_radius = border_radius;
 
     // returns theme based colors with proper overrides and defaults
@@ -61,14 +57,7 @@ class Card {
         ? encodeHTML(defaultTitle)
         : encodeHTML(customTitle);
 
-    this.css = "";
-
-    this.paddingX = 25;
-    this.paddingY = 35;
     this.titlePrefixIcon = titlePrefixIcon;
-    this.animations = true;
-    this.a11yTitle = "";
-    this.a11yDesc = "";
   }
 
   /**

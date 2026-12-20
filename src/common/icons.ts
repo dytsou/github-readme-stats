@@ -1,5 +1,3 @@
-// @ts-check
-
 import escapeHtml from "escape-html";
 
 const icons = {

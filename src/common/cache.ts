@@ -1,5 +1,3 @@
-// @ts-check
-
 import type { HttpResponse } from "./http-types.js";
 import { clampValue } from "./ops.js";
 

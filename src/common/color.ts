@@ -1,7 +1,16 @@
 import type { CardColorInput } from "./card-types.js";
-// @ts-check
 
 import { themes } from "../../themes/index.js";
+
+/** A theme entry: the four core colors are on every theme, border and ring are optional. */
+type ThemeColors = {
+  title_color: string;
+  icon_color: string;
+  text_color: string;
+  bg_color: string;
+  border_color?: string;
+  ring_color?: string;
+};
 
 /**
  * Checks if a string is a valid hex color.
@@ -88,14 +97,14 @@ const getCardColors = ({
   const defaultTheme = themes.default;
   const isThemeProvided = theme !== null && theme !== undefined;
 
-  // @ts-ignore
-  const selectedTheme = isThemeProvided ? themes[theme] : defaultTheme;
+  const selectedTheme: ThemeColors = isThemeProvided
+    ? (themes as Record<string, ThemeColors>)[theme]
+    : defaultTheme;
 
   const defaultBorderColor =
     "border_color" in selectedTheme
       ? selectedTheme.border_color
-      : // @ts-ignore
-        defaultTheme.border_color;
+      : defaultTheme.border_color;
 
   // get the color provided by the user else the theme color
   // finally if both colors are invalid fallback to default theme
@@ -107,7 +116,6 @@ const getCardColors = ({
   // get the color provided by the user else the theme color
   // finally if both colors are invalid we use the titleColor
   const ringColor = fallbackColor(
-    // @ts-ignore
     ring_color || selectedTheme.ring_color,
     titleColor,
   );

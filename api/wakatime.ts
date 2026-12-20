@@ -1,17 +1,16 @@
 import type { WakaTimeOptions } from "../src/cards/types.js";
-import { flattenQuery } from "../src/common/api-utils.js";
-import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
-// @ts-check
-
-import { renderWakatimeCard } from "../src/cards/wakatime.js";
-import { guardAccess } from "../src/common/access.js";
 import {
+  flattenQuery,
   createValidatedColorOptions,
   handleApiError,
   setSvgContentType,
   applyOptionalBorderRadius,
   resolveRequestLocale,
 } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
+
+import { renderWakatimeCard } from "../src/cards/wakatime.js";
+import { guardAccess } from "../src/common/access.js";
 import {
   CACHE_TTL,
   resolveCacheSeconds,
@@ -20,7 +19,6 @@ import {
 import { parseArray, parseBoolean } from "../src/common/ops.js";
 import { fetchWakatimeStats } from "../src/fetchers/wakatime.js";
 
-// @ts-ignore
 /**
  * Vercel/Express request handler.
  *
@@ -102,7 +100,6 @@ export default async function wakatimeCardHandler(
       icon_color: colorOptions.icon_color,
       text_color: colorOptions.text_color,
       bg_color: colorOptions.bg_color,
-      // @ts-ignore - validateTheme ensures theme is valid ThemeNames
       theme: colorOptions.theme,
       hide_progress: parseBoolean(hide_progress),
       border_color: colorOptions.border_color,

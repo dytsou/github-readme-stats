@@ -4,8 +4,6 @@ import type { TopLangOptions } from "./types.js";
 type LangItem = Lang & { percent?: number; count?: number };
 type StatsFormat = "percentages" | "bytes";
 
-// @ts-check
-
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { formatBytes } from "../common/fmt.js";
@@ -104,6 +102,7 @@ const cartesianToPolar = (
   x: number,
   y: number,
 ) => {
+  // NOSONAR: Math.hypot differs by one ulp here and shifts rendered coordinates.
   const radius = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
   let angleInDegrees = radiansToDegrees(Math.atan2(y - centerY, x - centerX));
   if (angleInDegrees < 0) {
@@ -202,7 +201,6 @@ const trimTopLanguages = (
   // while filtering out
   if (hide) {
     hide.forEach((langName: string) => {
-      // @ts-ignore
       langsToHide[lowercaseTrim(langName)] = true;
     });
   }
@@ -211,7 +209,6 @@ const trimTopLanguages = (
   langs = langs
     .toSorted((a: LangItem, b: LangItem) => b.size - a.size)
     .filter((lang) => {
-      // @ts-ignore
       return !langsToHide[lowercaseTrim(lang.name)];
     })
     .slice(0, langsCount);
@@ -359,7 +356,6 @@ const createLanguageTextNode = ({
   const longestLang = getLongestLang(langs);
   const chunked = chunkArray(langs, langs.length / 2);
   const layouts = chunked.map((array) => {
-    // @ts-ignore
     const items = array.map((lang, index) =>
       createCompactLangNode({
         lang,

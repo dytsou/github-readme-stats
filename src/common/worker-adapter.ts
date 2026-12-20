@@ -1,6 +1,9 @@
-// @ts-check
 import type { Context } from "hono";
-import type { HttpRequest, MockResponse } from "./http-types.js";
+import type {
+  HttpRequest,
+  MockResponse,
+  ResponseHeaders,
+} from "./http-types.js";
 /**
  * Adapter utilities to convert Express-style handlers to Hono handlers.
  */
@@ -17,7 +20,7 @@ const DEFAULT_SVG_CONTENT_TYPE = "image/svg+xml; charset=utf-8";
  * @returns {string} Content-Type header value.
  */
 const resolveResponseContentType = (
-  headers: Record<string, string | number | string[] | undefined>,
+  headers: ResponseHeaders,
   body: unknown,
 ) => {
   const explicitType =
@@ -71,7 +74,7 @@ const serializeResponseBody = (body: unknown) => {
 };
 
 const headersToResponse = (
-  headers: Record<string, string | number | string[] | undefined>,
+  headers: ResponseHeaders,
   body: unknown,
   statusCode: number,
 ) => {
@@ -100,7 +103,7 @@ const headersToResponse = (
 };
 
 export const svgErrorResponse = (
-  message: unknown,
+  message: string | undefined,
   status = 500,
   label = "Error",
 ) => {
@@ -117,7 +120,7 @@ export const svgErrorResponse = (
  * @returns Mock Express response object
  */
 export function createMockResponse(): MockResponse {
-  const headers: Record<string, string | number | string[] | undefined> = {};
+  const headers: ResponseHeaders = {};
   let responseSent = false;
   let responseBody: unknown = null;
   let statusCode = 200;

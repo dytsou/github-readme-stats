@@ -1,5 +1,9 @@
-import type { GitHubResponse, GraphQLBody } from "../common/http.js";
-// @ts-check
+import {
+  type GitHubResponse,
+  type GraphQLBody,
+  githubRest,
+  request,
+} from "../common/http.js";
 
 import * as dotenv from "dotenv";
 import githubUsernameRegex from "github-username-regex";
@@ -9,7 +13,6 @@ import { logger } from "../common/log.js";
 import { excludeRepositories } from "../common/envs.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 import { throwIfGraphQLErrors } from "../common/graphql.js";
-import { githubRest, request } from "../common/http.js";
 import { isCloudflareWorkers } from "../common/worker-env.js";
 
 // Only load dotenv if not in Cloudflare Workers (where env vars come from wrangler.toml)

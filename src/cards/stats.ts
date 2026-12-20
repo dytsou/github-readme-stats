@@ -1,7 +1,5 @@
-import type { StatsInput } from "./types.js";
+import type { StatsInput, StatCardOptions } from "./types.js";
 import type { StatsData } from "../fetchers/types.js";
-import type { StatCardOptions } from "./types.js";
-// @ts-check
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
@@ -526,14 +524,12 @@ const renderStatsCard = (
     id: "contribs",
   };
 
-  // @ts-ignore
   const isLongLocale = locale ? LONG_LOCALES.has(locale) : false;
 
   // filter out hidden stats defined by user & create the text nodes
   const statItems = Object.keys(STATS)
     .filter((key) => !hide.includes(key))
     .map((key, index) => {
-      // @ts-ignore
       const stats = STATS[key];
 
       // create the text nodes, and pass index so that we can calculate the line spacing
@@ -686,7 +682,6 @@ const renderStatsCard = (
   const labels = Object.keys(STATS)
     .filter((key) => !hide.includes(key))
     .map((key) => {
-      // @ts-ignore
       const stats = STATS[key];
       if (key === "commits") {
         return `${i18n.t("statcard.commits")} ${getTotalCommitsYearLabel(

@@ -1,6 +1,5 @@
 import type { GistData } from "../fetchers/types.js";
 import type { GistCardOptions } from "./types.js";
-// @ts-check
 
 import {
   measureText,
@@ -19,8 +18,9 @@ import { parseEmojis } from "../common/ops.js";
  *
  * @description Using ES module JSON import which works in modern Node.js and Cloudflare Workers.
  */
-// @ts-ignore - JSON import
-import languageColors from "../common/languageColors.json" with { type: "json" };
+import languageColorsJson from "../common/languageColors.json" with { type: "json" };
+
+const languageColors: Record<string, string> = languageColorsJson;
 
 const ICON_SIZE = 16;
 const CARD_DEFAULT_WIDTH = 400;
@@ -96,7 +96,6 @@ const renderGistCard = (
   );
 
   const languageName = language || "Unspecified";
-  // @ts-ignore
   const languageColor = languageColors[languageName] || "#858585";
 
   const svgLanguage = createLanguageNode(languageName, languageColor);

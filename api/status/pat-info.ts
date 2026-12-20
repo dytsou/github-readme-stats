@@ -1,5 +1,4 @@
 import type { HttpRequest, HttpResponse } from "../../src/common/http-types.js";
-// @ts-check
 
 /**
  * @file Contains a simple cloud function that can be used to check which PATs are no

@@ -7,7 +7,6 @@ type WakaLang = Pick<
 type WakaInput = Omit<Partial<WakaTimeData>, "languages"> & {
   languages?: WakaLang[];
 };
-// @ts-check
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
@@ -21,8 +20,9 @@ import { wakatimeCardLocales } from "../translations.js";
  *
  * @description Using ES module JSON import which works in modern Node.js and Cloudflare Workers.
  */
-// @ts-ignore - JSON import
-import languageColors from "../common/languageColors.json" with { type: "json" };
+import languageColorsJson from "../common/languageColors.json" with { type: "json" };
+
+const languageColors: Record<string, string> = languageColorsJson;
 
 const DEFAULT_CARD_WIDTH = 495;
 const MIN_CARD_WIDTH = 250;
@@ -98,7 +98,6 @@ const createCompactLangNode = ({
   y: number;
   display_format: string;
 }) => {
-  // @ts-ignore
   const color = languageColors[lang.name] || "#858585";
   const value = formatLanguageValue({ display_format, lang });
 
@@ -194,8 +193,6 @@ const createTextNode = ({
         progress: percent,
         color: progressBarColor,
         width: progressBarWidth,
-        // @ts-ignore
-        name: label,
         progressBarBackgroundColor,
         delay: staggerDelay + 300,
       });
@@ -348,7 +345,6 @@ const renderWakatimeCompactLayout = ({
     .map((language: WakaLang) => {
       const progress =
         ((width - COMPACT_LAYOUT_PROGRESSBAR_PADDING) * language.percent) / 100;
-      // @ts-ignore
       const languageColor = languageColors[language.name] || "#858585";
       const safeLanguageColor = escapeCSSValue(languageColor);
       const output = `
@@ -375,7 +371,6 @@ const renderWakatimeCompactLayout = ({
         card_width: normalizedWidth,
       }).join("")
     : noCodingActivityNode({
-        // @ts-ignore
         color: textColor,
         text: getNoCodingActivityText(stats, i18n),
       });
@@ -492,9 +487,7 @@ const renderWakatimeCard = (
               value: formatLanguageValue({ display_format, lang: language }),
               index,
               percent: language.percent,
-              // @ts-ignore
               progressBarColor: titleColor,
-              // @ts-ignore
               progressBarBackgroundColor: textColor,
               hideProgress: hide_progress,
               progressBarWidth: normalizedWidth - TOTAL_TEXT_WIDTH,
@@ -502,7 +495,6 @@ const renderWakatimeCard = (
           })
         : [
             noCodingActivityNode({
-              // @ts-ignore
               color: textColor,
               text: getNoCodingActivityText(stats, i18n),
             }),

@@ -24,7 +24,6 @@ describe("Test ops.js", () => {
     expect(parseBoolean("1")).toBeUndefined();
     expect(parseBoolean("0")).toBeUndefined();
     expect(parseBoolean("")).toBeUndefined();
-    // @ts-ignore
     expect(parseBoolean(undefined)).toBeUndefined();
   });
 
@@ -32,7 +31,6 @@ describe("Test ops.js", () => {
     expect(parseArray("a,b,c")).toEqual(["a", "b", "c"]);
     expect(parseArray("a, b, c")).toEqual(["a", " b", " c"]); // preserves spaces
     expect(parseArray("")).toEqual([]);
-    // @ts-ignore
     expect(parseArray(undefined)).toEqual([]);
   });
 
@@ -42,11 +40,11 @@ describe("Test ops.js", () => {
     expect(clampValue(15, 1, 10)).toBe(10);
 
     // string inputs are coerced numerically by Math.min/Math.max
-    // @ts-ignore
+    // @ts-expect-error query params can arrive as strings; this pins the runtime path
     expect(clampValue("7", 1, 10)).toBe(7);
 
     // non-numeric and NaN fall back to min
-    // @ts-ignore
+    // @ts-expect-error query params can arrive as strings; this pins the runtime path
     expect(clampValue("abc", 1, 10)).toBe(1);
     expect(clampValue(NaN, 2, 5)).toBe(2);
   });
@@ -72,7 +70,7 @@ describe("Test ops.js", () => {
     expect(out.endsWith(" OSS")).toBe(true);
 
     expect(() => parseEmojis("")).toThrow(/parseEmoji/);
-    // @ts-ignore
+    // @ts-expect-error calling without an argument is the case under test
     expect(() => parseEmojis()).toThrow(/parseEmoji/);
   });
 

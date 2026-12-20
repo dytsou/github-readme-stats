@@ -1,5 +1,3 @@
-// @ts-check
-
 import { encodeHTML } from "./common/html.js";
 
 /**

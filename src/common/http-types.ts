@@ -33,3 +33,9 @@ export interface MockResponse {
   _getHeaders(): Record<string, string | number | string[] | undefined>;
   _getStatusCode(): number;
 }
+
+/** Response headers as the adapter and GitHub responses carry them. */
+export type ResponseHeaders = Record<
+  string,
+  string | number | string[] | undefined
+>;

@@ -1,5 +1,4 @@
 import type { DayCount } from "./contribution-math.js";
-// @ts-check
 
 export interface FetchRepoCommitHistoryOptions {
   days?: number | string;

@@ -1,16 +1,15 @@
-import { flattenQuery } from "../src/common/api-utils.js";
-import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
-// @ts-check
-
-import { renderGistCard } from "../src/cards/gist.js";
-import { guardAccess } from "../src/common/access.js";
 import {
+  flattenQuery,
   applyOptionalBorderRadius,
   createValidatedColorOptions,
   handleApiError,
   resolveRequestLocale,
   setSvgContentType,
 } from "../src/common/api-utils.js";
+import type { HttpRequest, HttpResponse } from "../src/common/http-types.js";
+
+import { renderGistCard } from "../src/cards/gist.js";
+import { guardAccess } from "../src/common/access.js";
 import {
   CACHE_TTL,
   resolveCacheSeconds,
@@ -19,7 +18,6 @@ import {
 import { parseBoolean } from "../src/common/ops.js";
 import { fetchGist } from "../src/fetchers/gist.js";
 
-// @ts-ignore
 /**
  * Vercel/Express request handler.
  *
