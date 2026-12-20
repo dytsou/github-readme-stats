@@ -17,7 +17,7 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "**/tests/e2e/**",
-      "scripts/generate-readme-samples.gen.test.js",
+      "scripts/generate-readme-samples.gen.test.ts",
     ],
     testTimeout: 10000,
   },

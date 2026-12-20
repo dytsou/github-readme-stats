@@ -10,7 +10,7 @@ on:
     paths:
       - "openapi.yaml"
       - "API.md"
-      - "scripts/build-api-docs.js"
+      - "scripts/build-api-docs.ts"
       - ".github/workflows/deploy-api-docs.yml"
   workflow_dispatch:
 

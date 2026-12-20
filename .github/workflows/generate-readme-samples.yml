@@ -7,10 +7,10 @@ on:
       - master
     paths:
       - "src/cards/**"
-      - "src/common/Card.js"
-      - "src/common/color.js"
-      - "src/common/render.js"
-      - "scripts/generate-readme-samples.js"
+      - "src/common/Card.ts"
+      - "src/common/color.ts"
+      - "src/common/render.ts"
+      - "scripts/generate-readme-samples.ts"
       - "themes/**"
   workflow_dispatch:
 

@@ -4,10 +4,11 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
-    include: ["tests/e2e/**/*.test.js"],
+    include: ["tests/e2e/**/*.test.ts"],
     testTimeout: 30000,
     pool: "forks",
-    // Vitest 4 pool rework: poolOptions.* moved to top-level test options.
-    singleFork: true,
+    // Vitest 5 removed singleFork: one worker, files run sequentially.
+    maxWorkers: 1,
+    fileParallelism: false,
   },
 });
