@@ -1,57 +1,41 @@
-// @ts-check
-
 import { vi, afterEach, describe, expect, it } from "vitest";
 import "@testing-library/jest-dom";
-import { createFetchMock } from "./helpers/fetch-mock.js";
 import pin from "../api/pin.js";
+import { fetchRepo } from "../src/fetchers/repo.js";
 import { renderRepoCard } from "../src/cards/repo.js";
+import { MissingParamError } from "../src/common/error.js";
 import { renderError } from "../src/common/render.js";
 import { CACHE_TTL, DURATIONS } from "../src/common/cache.js";
 
-const data_repo = {
-  repository: {
-    username: "anuraghazra",
-    name: "convoychat",
-    stargazers: {
-      totalCount: 38000,
-    },
-    description: "Help us take over the world! React + TS + GraphQL Chat App",
-    primaryLanguage: {
-      color: "#2b7489",
-      id: "MDg6TGFuZ3VhZ2UyODc=",
-      name: "TypeScript",
-    },
-    forkCount: 100,
-    isTemplate: false,
-  },
-};
+// The fetch and the card are covered by their own tests; here only pin's handling is checked.
+vi.mock("../src/fetchers/repo.js", () => ({
+  fetchRepo: vi.fn(),
+}));
+vi.mock("../src/cards/repo.js", () => ({
+  renderRepoCard: vi.fn(() => "<svg>mock repo card</svg>"),
+}));
 
-const data_user = {
-  data: {
-    user: { repository: data_repo.repository },
-    organization: null,
-  },
-};
-
-const mock = createFetchMock();
+// An empty repository: pin only passes it through to the mocked card.
+const repoData = {} as Awaited<ReturnType<typeof fetchRepo>>;
 
 afterEach(() => {
-  mock.reset();
+  vi.mocked(fetchRepo).mockReset();
+  vi.mocked(renderRepoCard).mockClear();
 });
 
 describe("Test /api/pin", () => {
   it("should test the request", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "example-user",
+        repo: "example-repo",
       },
     };
     const res = {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock.onPost("https://api.github.com/graphql").reply(200, data_user);
+    vi.mocked(fetchRepo).mockResolvedValueOnce(repoData);
 
     await pin(req, res);
 
@@ -59,32 +43,27 @@ describe("Test /api/pin", () => {
       "Content-Type",
       "image/svg+xml; charset=utf-8",
     );
-    expect(res.send).toHaveBeenCalledWith(
-      // @ts-ignore
-      renderRepoCard({
-        ...data_repo.repository,
-        starCount: data_repo.repository.stargazers.totalCount,
-      }),
-    );
+    expect(fetchRepo).toHaveBeenCalledWith("example-user", "example-repo");
+    expect(renderRepoCard).toHaveBeenCalledWith(repoData, expect.any(Object));
+    expect(res.send).toHaveBeenCalledWith("<svg>mock repo card</svg>");
   });
 
   it("should get the query options", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "example-user",
+        repo: "example-repo",
         title_color: "fff",
         icon_color: "fff",
         text_color: "fff",
         bg_color: "fff",
-        full_name: "1",
       },
     };
     const res = {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock.onPost("https://api.github.com/graphql").reply(200, data_user);
+    vi.mocked(fetchRepo).mockResolvedValueOnce(repoData);
 
     await pin(req, res);
 
@@ -92,32 +71,31 @@ describe("Test /api/pin", () => {
       "Content-Type",
       "image/svg+xml; charset=utf-8",
     );
-    expect(res.send).toHaveBeenCalledWith(
-      renderRepoCard(
-        // @ts-ignore
-        {
-          ...data_repo.repository,
-          starCount: data_repo.repository.stargazers.totalCount,
-        },
-        { ...req.query },
-      ),
+    expect(renderRepoCard).toHaveBeenCalledWith(
+      repoData,
+      expect.objectContaining({
+        title_color: "fff",
+        icon_color: "fff",
+        text_color: "fff",
+        bg_color: "fff",
+      }),
     );
   });
 
   it("should render error card if user repo not found", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "example-user",
+        repo: "example-repo",
       },
     };
     const res = {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock
-      .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: { repository: null }, organization: null } });
+    vi.mocked(fetchRepo).mockRejectedValueOnce(
+      new Error("User Repository Not found"),
+    );
 
     await pin(req, res);
 
@@ -133,17 +111,17 @@ describe("Test /api/pin", () => {
   it("should render error card if org repo not found", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "example-user",
+        repo: "example-repo",
       },
     };
     const res = {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock
-      .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: null, organization: { repository: null } } });
+    vi.mocked(fetchRepo).mockRejectedValueOnce(
+      new Error("Organization Repository Not found"),
+    );
 
     await pin(req, res);
 
@@ -160,14 +138,13 @@ describe("Test /api/pin", () => {
     const req = {
       query: {
         username: "renovate-bot",
-        repo: "convoychat",
+        repo: "example-repo",
       },
     };
     const res = {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock.onPost("https://api.github.com/graphql").reply(200, data_user);
 
     await pin(req, res);
 
@@ -175,6 +152,7 @@ describe("Test /api/pin", () => {
       "Content-Type",
       "image/svg+xml; charset=utf-8",
     );
+    expect(fetchRepo).not.toHaveBeenCalled();
     expect(res.send).toHaveBeenCalledWith(
       renderError({
         message: "This username is blacklisted",
@@ -187,8 +165,8 @@ describe("Test /api/pin", () => {
   it("should silently ignore invalid locale and render card normally", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "example-user",
+        repo: "example-repo",
         locale: "asdf",
       },
     };
@@ -196,7 +174,7 @@ describe("Test /api/pin", () => {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock.onPost("https://api.github.com/graphql").reply(200, data_user);
+    vi.mocked(fetchRepo).mockResolvedValueOnce(repoData);
 
     await pin(req, res);
 
@@ -221,6 +199,12 @@ describe("Test /api/pin", () => {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
+    vi.mocked(fetchRepo).mockRejectedValueOnce(
+      new MissingParamError(
+        ["username", "repo"],
+        "/api/pin?username=USERNAME&amp;repo=REPO_NAME",
+      ),
+    );
 
     await pin(req, res);
 
@@ -241,15 +225,15 @@ describe("Test /api/pin", () => {
   it("should have proper cache", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "example-user",
+        repo: "example-repo",
       },
     };
     const res = {
       setHeader: vi.fn(),
       send: vi.fn(),
     };
-    mock.onPost("https://api.github.com/graphql").reply(200, data_user);
+    vi.mocked(fetchRepo).mockResolvedValueOnce(repoData);
 
     await pin(req, res);
 
