@@ -7,7 +7,7 @@ on:
   #   branches:
   #     - master
   #   paths:
-  #     - "themes/index.js"
+  #     - "themes/index.ts"
   workflow_dispatch:
 
 permissions:

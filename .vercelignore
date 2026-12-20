@@ -9,7 +9,6 @@ tests
 .env
 **/*.md
 **/*.svg
-.eslintrc.json
 .prettierignore
 .pretterrc.json
 codecov.yml

@@ -7,11 +7,11 @@
 #   (130+ locations exceeding the 100 location limit). All user inputs in this codebase are
 #   properly sanitized using escapeHtml() at data entry points before being inserted into HTML/SVG.
 #   The codebase follows a security model where sanitization happens at the source (individual
-#   card renderers), not at aggregation points. This is documented in Card.js JSDoc.
+#   card renderers), not at aggregation points. This is documented in Card.ts JSDoc.
 #
 #   Examples of proper sanitization:
-#   * Card.js:286 - Card.render() accepts pre-sanitized SVG content from internal render functions.
-#   * top-languages.js:713 - The `card_width` parameter is validated to be a number and clamped.
+#   * Card.ts:286 - Card.render() accepts pre-sanitized SVG content from internal render functions.
+#   * top-languages.ts:713 - The `card_width` parameter is validated to be a number and clamped.
 #   * All user-controlled data is HTML-encoded using escapeHtml() before reaching Card.render().
 #
 # Documented False Positives (for reference):

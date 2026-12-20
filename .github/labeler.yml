@@ -1,13 +1,13 @@
 themes:
   - changed-files:
       - any-glob-to-any-file:
-          - themes/index.js
+          - themes/index.ts
 
 card-i18n:
   - changed-files:
       - any-glob-to-any-file:
-          - src/translations.js
-          - src/common/I18n.js
+          - src/translations.ts
+          - src/common/I18n.ts
 
 documentation:
   - changed-files:
@@ -27,57 +27,57 @@ dependencies:
 lang-card:
   - changed-files:
       - any-glob-to-any-file:
-          - api/top-langs.js
-          - src/cards/top-languages.js
-          - src/fetchers/top-languages.js
-          - tests/fetchTopLanguages.test.js
-          - tests/renderTopLanguagesCard.test.js
-          - tests/top-langs.test.js
+          - api/top-langs.ts
+          - src/cards/top-languages.ts
+          - src/fetchers/top-languages.ts
+          - tests/fetchTopLanguages.test.ts
+          - tests/renderTopLanguagesCard.test.ts
+          - tests/top-langs.test.ts
 
 repo-card:
   - changed-files:
       - any-glob-to-any-file:
-          - api/pin.js
-          - src/cards/repo.js
-          - src/fetchers/repo.js
-          - tests/fetchRepo.test.js
-          - tests/renderRepoCard.test.js
-          - tests/pin.test.js
+          - api/pin.ts
+          - src/cards/repo.ts
+          - src/fetchers/repo.ts
+          - tests/fetchRepo.test.ts
+          - tests/renderRepoCard.test.ts
+          - tests/pin.test.ts
 
 stats-card:
   - changed-files:
       - any-glob-to-any-file:
-          - api/index.js
-          - src/cards/stats.js
-          - src/fetchers/stats.js
-          - tests/fetchStats.test.js
-          - tests/renderStatsCard.test.js
-          - tests/api.test.js
+          - api/index.ts
+          - src/cards/stats.ts
+          - src/fetchers/stats.ts
+          - tests/fetchStats.test.ts
+          - tests/renderStatsCard.test.ts
+          - tests/api.test.ts
 
 wakatime-card:
   - changed-files:
       - any-glob-to-any-file:
-          - api/wakatime.js
-          - src/cards/wakatime.js
-          - src/fetchers/wakatime.js
-          - tests/fetchWakatime.test.js
-          - tests/renderWakatimeCard.test.js
-          - tests/wakatime.test.js
+          - api/wakatime.ts
+          - src/cards/wakatime.ts
+          - src/fetchers/wakatime.ts
+          - tests/fetchWakatime.test.ts
+          - tests/renderWakatimeCard.test.ts
+          - tests/wakatime.test.ts
 
 gist-card:
   - changed-files:
       - any-glob-to-any-file:
-          - api/gist.js
-          - src/cards/gist.js
-          - src/fetchers/gist.js
-          - tests/fetchGist.test.js
-          - tests/renderGistCard.test.js
-          - tests/gist.test.js
+          - api/gist.ts
+          - src/cards/gist.ts
+          - src/fetchers/gist.ts
+          - tests/fetchGist.test.ts
+          - tests/renderGistCard.test.ts
+          - tests/gist.test.ts
 
 ranks:
   - changed-files:
       - any-glob-to-any-file:
-          - src/calculateRank.js
+          - src/calculateRank.ts
 
 ci:
   - changed-files:
@@ -88,4 +88,4 @@ ci:
 infrastructure:
   - changed-files:
       - any-glob-to-any-file:
-          - .eslintrc.json
+          - biome.json

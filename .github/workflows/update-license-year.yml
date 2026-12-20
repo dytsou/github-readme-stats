@@ -41,7 +41,7 @@ jobs:
 
       - name: Update LICENSE year
         id: update
-        run: node scripts/update-license-year.js
+        run: pnpm exec tsx scripts/update-license-year.ts
 
       - name: Create Pull Request if LICENSE year was updated
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4

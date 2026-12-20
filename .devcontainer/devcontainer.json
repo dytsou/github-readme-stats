@@ -22,7 +22,7 @@
             "extensions": [
                 "yzhang.markdown-all-in-one",
                 "esbenp.prettier-vscode",
-                "dbaeumer.vscode-eslint",
+                "biomejs.biome",
                 "github.vscode-github-actions"
             ]
         }

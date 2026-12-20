@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": true
+  },
+  "include": [
+    "src/common/**/*.ts",
+    "src/fetchers/**/*.ts",
+    "src/cards/**/*.ts",
+    "src/text/**/*.ts",
+    "src/calculateRank.ts",
+    "src/translations.ts"
+  ]
+}

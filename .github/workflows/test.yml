@@ -45,8 +45,14 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Run ESLint
+      - name: Run Biome lint
         run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Strict type check (src/common, src/fetchers)
+        run: pnpm typecheck:strict
 
       - name: Run bench tests
         run: pnpm bench

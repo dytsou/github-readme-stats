@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
-    include: ["scripts/generate-readme-samples.gen.test.js"],
+    include: ["scripts/generate-readme-samples.gen.test.ts"],
   },
 });

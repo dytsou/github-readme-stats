@@ -18,3 +18,4 @@ wrangler.toml
 
 # Generated API docs site
 publish/
+dist/

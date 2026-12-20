@@ -40,4 +40,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
-          preCommands: node scripts/generate-wrangler-config.js
+          preCommands: pnpm exec tsx scripts/generate-wrangler-config.ts
