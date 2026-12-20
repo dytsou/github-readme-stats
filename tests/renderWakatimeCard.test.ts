@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { queryByTestId } from "@testing-library/dom";
 import "@testing-library/jest-dom";
 import { renderWakatimeCard } from "../src/cards/wakatime.js";
-import { wakaTimeData } from "./fetchWakatime.test.js";
+import { wakaTimeData } from "./fixtures/wakatime-data.js";
 
 describe("Test Render WakaTime Card", () => {
   it("should render correctly", () => {

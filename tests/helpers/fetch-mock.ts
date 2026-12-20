@@ -18,6 +18,9 @@ const normalizeUrl = (url) => {
   }
 };
 
+const serializeBody = (data: unknown): string =>
+  typeof data === "string" ? data : JSON.stringify(data);
+
 /**
  * @param {number} status HTTP status.
  * @param {unknown} data Response body.
@@ -30,11 +33,7 @@ const toResponse = (
   headers: Record<string, string> = {},
 ) => {
   const isBodyless = NO_BODY_STATUSES.has(status) || data === undefined;
-  const body = isBodyless
-    ? null
-    : typeof data === "string"
-      ? data
-      : JSON.stringify(data);
+  const body = isBodyless ? null : serializeBody(data);
   const contentType =
     typeof data === "string" ? "text/plain" : "application/json";
   return new Response(body, {

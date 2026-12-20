@@ -1,5 +1,3 @@
-// @ts-check
-
 import { vi, afterEach, describe, expect, it } from "vitest";
 import "@testing-library/jest-dom";
 import { createFetchMock } from "./helpers/fetch-mock.js";
@@ -77,7 +75,7 @@ describe("Test /api/top-langs", () => {
   it("should test the request", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
+        username: "dytsou",
       },
     };
     const res = {
@@ -98,7 +96,7 @@ describe("Test /api/top-langs", () => {
   it("should work with the query options", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
+        username: "dytsou",
         hide_title: "true",
         card_width: "100",
         title_color: "fff",
@@ -134,7 +132,7 @@ describe("Test /api/top-langs", () => {
   it("should render error card on user data fetch error", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
+        username: "dytsou",
       },
     };
     const res = {
@@ -161,7 +159,7 @@ describe("Test /api/top-langs", () => {
   it("should render error card on incorrect layout input", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
+        username: "dytsou",
         layout: ["pie"],
       },
     };
@@ -215,7 +213,7 @@ describe("Test /api/top-langs", () => {
   it("should silently ignore invalid locale and render card normally", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
+        username: "dytsou",
         locale: "asdf",
       },
     };
@@ -243,7 +241,7 @@ describe("Test /api/top-langs", () => {
   it("should have proper cache", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
+        username: "dytsou",
       },
     };
     const res = {

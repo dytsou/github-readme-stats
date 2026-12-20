@@ -5,8 +5,8 @@ import { runAndLogStats } from "./utils.js";
 
 const data_repo = {
   repository: {
-    username: "anuraghazra",
-    name: "convoychat",
+    username: "dytsou",
+    name: "example-repo",
     stargazers: {
       totalCount: 38000,
     },
@@ -35,8 +35,8 @@ it("test /api/pin", async () => {
   await runAndLogStats("test /api/pin", async () => {
     const req = {
       query: {
-        username: "anuraghazra",
-        repo: "convoychat",
+        username: "dytsou",
+        repo: "example-repo",
       },
     };
     const res = {

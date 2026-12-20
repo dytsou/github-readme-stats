@@ -1,5 +1,3 @@
-// @ts-check
-
 import { vi, afterEach, describe, expect, it } from "vitest";
 import "@testing-library/jest-dom";
 import { createFetchMock } from "./helpers/fetch-mock.js";
