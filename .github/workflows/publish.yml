@@ -38,11 +38,14 @@ jobs:
       - name: Publish to npmjs
         id: npmjs
         uses: dytsou/release/npm-publish@28ca99cf5b84a1cca51ef18a5e7561f9466fe17f # v1.6.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Publish to GitHub Packages
         id: ghpkg
         uses: dytsou/release/github-packages@28ca99cf5b84a1cca51ef18a5e7561f9466fe17f # v1.6.0
         with:
+          node-version-file: .nvmrc
           token: ${{ secrets.GITHUB_TOKEN }}
           # Skip reinstall when npmjs already installed deps in this job.
           install-deps:
