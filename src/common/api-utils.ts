@@ -409,7 +409,7 @@ const parseNumericParam = (
   min: number,
   max: number,
 ) => {
-  if (value === undefined || value === null) {
+  if (typeof value !== "string" && typeof value !== "number") {
     return defaultValue;
   }
   const parsed = Number.parseFloat(String(value));
