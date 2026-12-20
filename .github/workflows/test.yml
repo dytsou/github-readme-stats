@@ -51,8 +51,11 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
-      - name: Strict type check (src/common, src/fetchers)
+      - name: Strict type check
         run: pnpm typecheck:strict
+
+      - name: Consumer type check (packed package)
+        run: pnpm check:consumer-types
 
       - name: Run bench tests
         run: pnpm bench
