@@ -2,7 +2,7 @@ import type { StreakCardOptions, StreakStats } from "./types.js";
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
-import { encodeHTML, escapeCSSValue } from "../common/html.js";
+import { encodeHTML } from "../common/html.js";
 import { I18n } from "../common/I18n.js";
 import { icons } from "../common/icons.js";
 import { streakCardLocales } from "../translations.js";
@@ -51,13 +51,14 @@ const renderStreakCard = (
     translations: streakCardLocales,
   });
 
-  const { titleColor, textColor, bgColor, borderColor } = getCardColors({
-    title_color,
-    text_color,
-    bg_color,
-    border_color,
-    theme,
-  });
+  const { titleColor, textColor, bgColor, borderColor, darkColors } =
+    getCardColors({
+      title_color,
+      text_color,
+      bg_color,
+      border_color,
+      theme,
+    });
 
   const card = new Card({
     defaultTitle: i18n.t("streakcard.title"),
@@ -66,15 +67,13 @@ const renderStreakCard = (
     width,
     height: CARD_HEIGHT,
     border_radius,
-    colors: { titleColor, textColor, bgColor, borderColor },
+    colors: { titleColor, textColor, bgColor, borderColor, darkColors },
   });
 
-  const safeAccent = escapeCSSValue(titleColor);
-  const safeText = escapeCSSValue(textColor);
-  card.setCSS(`.hero-label { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeText}; opacity: 0.75 }
-    .hero { font: 800 48px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeAccent} }
-    .hero-unit { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeAccent}; opacity: 0.95 }
-    .footer { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeText}; opacity: 0.8 }`);
+  card.setCSS(`.hero-label { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text); opacity: 0.75 }
+    .hero { font: 800 48px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-title) }
+    .hero-unit { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-title); opacity: 0.95 }
+    .footer { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text); opacity: 0.8 }`);
   card.setHideBorder(hide_border);
   card.setHideTitle(hide_title);
 

@@ -7,6 +7,8 @@ export type CardColorInput = {
   border_color?: string;
   ring_color?: string;
   theme?: string;
+  /** Theme used when `theme` is not given. Defaults to "default". */
+  baseTheme?: string;
 };
 
 /** Raw query values before validation; the validators accept any value. */
@@ -20,6 +22,7 @@ export interface CardColors {
   bgColor?: string | string[];
   borderColor?: string;
   ringColor?: string;
+  darkColors?: CardColors;
 }
 
 /** Options accepted by the Card constructor. */

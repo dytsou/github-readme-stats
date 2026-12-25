@@ -11,9 +11,13 @@
         <title id="titleId"></title>
         <desc id="descId"></desc>
         <style>
+          :root { --card-title: #fe428e; --card-text: #a9fef7; --card-icon: ; --card-ring: #fe428e; --card-border: #e4e2e2; --card-bg: #141321; }
+          
+          .card-bg { fill: var(--card-bg); }
+          .card-border { stroke: var(--card-border); }
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #fe428e;
+            fill: var(--card-title);
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -23,6 +27,24 @@
           
 
           
+      /* Animations */
+      @keyframes scaleInAnimation {
+        from {
+          transform: translate(-5px, 5px) scale(0);
+        }
+        to {
+          transform: translate(-5px, 5px) scale(1);
+        }
+      }
+      @keyframes fadeInAnimation {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    
           
         </style>
 
@@ -34,6 +56,7 @@
           y="0.5"
           rx="4.5"
           height="99%"
+          class="card-bg card-border"
           stroke="#e4e2e2"
           width="771"
           fill="#141321"

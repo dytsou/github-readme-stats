@@ -812,24 +812,21 @@ const renderDonutLayout = (
  * Creates the no languages data SVG node.
  *
  * @param props Object with function properties.
- * @param {string} props.color No languages data text color.
  * @param {string} props.text No languages data translated text.
  * @param {Layout | undefined} props.layout Card layout.
  * @returns {string} No languages data SVG node string.
  */
 const noLanguagesDataNode = ({
-  color,
   text,
   layout,
 }: {
-  color: string;
   text: string;
   layout?: string;
 }) => {
   return `
     <text x="${
       layout === "pie" || layout === "donut-vertical" ? CARD_PADDING : 0
-    }" y="11" class="stat bold" fill="${escapeCSSValue(color)}">${text}</text>
+    }" y="11" class="stat bold">${text}</text>
   `;
 };
 
@@ -947,7 +944,6 @@ const renderTopLanguages = (
   if (langs.length === 0) {
     height = COMPACT_LAYOUT_BASE_HEIGHT;
     finalLayout = noLanguagesDataNode({
-      color: colors.textColor,
       text: i18n.t("langcard.nodata"),
       layout,
     });
@@ -1005,8 +1001,6 @@ const renderTopLanguages = (
 
   card.setHideBorder(hide_border);
   card.setHideTitle(hide_title);
-  // Sanitize color values to prevent XSS
-  const safeTextColor = escapeCSSValue(colors.textColor);
   card.setCSS(
     `
     @keyframes slideInAnimation {
@@ -1026,7 +1020,7 @@ const renderTopLanguages = (
       }
     }
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: ${safeTextColor};
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: var(--card-text);
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -1035,7 +1029,7 @@ const renderTopLanguages = (
     .bold { font-weight: 700 }
     .lang-name {
       font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
-      fill: ${safeTextColor};
+      fill: var(--card-text);
     }
     .stagger {
       opacity: 0;

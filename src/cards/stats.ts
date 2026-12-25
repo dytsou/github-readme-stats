@@ -7,7 +7,6 @@ import { CustomError } from "../common/error.js";
 import { kFormatter } from "../common/fmt.js";
 import { I18n } from "../common/I18n.js";
 import { icons, rankIcon } from "../common/icons.js";
-import { escapeCSSValue } from "../common/html.js";
 import { clampValue } from "../common/ops.js";
 import { flexLayout, measureText } from "../common/render.js";
 import { statCardLocales, wakatimeCardLocales } from "../translations.js";
@@ -182,27 +181,15 @@ const getProgressAnimation = ({ progress }: { progress: number }) => {
  * @returns {string} Card CSS styles.
  */
 const getStyles = ({
-  titleColor: _titleColor,
-  textColor,
-  iconColor,
-  ringColor,
   show_icons,
   progress,
 }: {
-  textColor: string;
-  iconColor: string;
-  ringColor: string;
   show_icons: boolean;
   progress: number;
-  titleColor: string;
 }) => {
-  // Sanitize color values to prevent XSS
-  const safeTextColor = escapeCSSValue(textColor);
-  const safeIconColor = escapeCSSValue(iconColor);
-  const safeRingColor = escapeCSSValue(ringColor);
   return `
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: ${safeTextColor};
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: var(--card-text);
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -213,7 +200,7 @@ const getStyles = ({
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeTextColor};
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text);
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -226,18 +213,18 @@ const getStyles = ({
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: ${safeIconColor};
+      fill: var(--card-icon);
       display: ${show_icons ? "block" : "none"};
     }
 
     .rank-circle-rim {
-      stroke: ${safeRingColor};
+      stroke: var(--card-ring);
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: ${safeRingColor};
+      stroke: var(--card-ring);
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -247,7 +234,7 @@ const getStyles = ({
       transform: rotate(-90deg);
       animation: rankAnimation 1s forwards ease-in-out;
     }
-    ${process.env.NODE_ENV === "test" ? "" : getProgressAnimation({ progress })}
+    ${getProgressAnimation({ progress })}
   `;
 };
 
@@ -445,7 +432,7 @@ const renderStatsCard = (
     text_color,
     text_bold = true,
     bg_color,
-    theme = "default",
+    theme,
     custom_title,
     border_radius,
     border_color,
@@ -460,16 +447,23 @@ const renderStatsCard = (
   const lheight = Number.parseInt(String(line_height), 10);
 
   // returns theme based colors with proper overrides and defaults
-  const { titleColor, iconColor, textColor, bgColor, borderColor, ringColor } =
-    getCardColors({
-      title_color,
-      text_color,
-      icon_color,
-      bg_color,
-      border_color,
-      ring_color,
-      theme,
-    });
+  const {
+    titleColor,
+    iconColor,
+    textColor,
+    bgColor,
+    borderColor,
+    ringColor,
+    darkColors,
+  } = getCardColors({
+    title_color,
+    text_color,
+    icon_color,
+    bg_color,
+    border_color,
+    ring_color,
+    theme,
+  });
 
   const i18n = createStatsCardI18n(name, locale);
 
@@ -569,10 +563,6 @@ const renderStatsCard = (
   // the lower the user's percentile the better
   const progress = 100 - rank.percentile;
   const cssStyles = getStyles({
-    titleColor,
-    ringColor,
-    textColor,
-    iconColor,
     show_icons,
     progress,
   });
@@ -632,6 +622,8 @@ const renderStatsCard = (
       iconColor,
       bgColor,
       borderColor,
+      ringColor,
+      darkColors,
     },
   });
 

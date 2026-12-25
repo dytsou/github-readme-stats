@@ -10,7 +10,7 @@ import {
 import Card from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
-import { encodeHTML, escapeCSSValue } from "../common/html.js";
+import { encodeHTML } from "../common/html.js";
 import { icons } from "../common/icons.js";
 import { parseEmojis } from "../common/ops.js";
 
@@ -57,7 +57,7 @@ const renderGistCard = (
   } = options;
 
   // returns theme based colors with proper overrides and defaults
-  const { titleColor, textColor, iconColor, bgColor, borderColor } =
+  const { titleColor, textColor, iconColor, bgColor, borderColor, darkColors } =
     getCardColors({
       title_color,
       icon_color,
@@ -127,16 +127,14 @@ const renderGistCard = (
       iconColor,
       bgColor,
       borderColor,
+      darkColors,
     },
   });
 
-  // Sanitize color values to prevent XSS
-  const safeTextColor = escapeCSSValue(textColor);
-  const safeIconColor = escapeCSSValue(iconColor);
   card.setCSS(`
-    .description { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeTextColor} }
-    .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeTextColor} }
-    .icon { fill: ${safeIconColor} }
+    .description { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text) }
+    .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text) }
+    .icon { fill: var(--card-icon) }
   `);
   card.setHideBorder(hide_border);
 

@@ -100,14 +100,13 @@ const createProgressNode = ({
 
   return `
     <svg width="${width}" x="${x}" y="${y}">
-      <rect rx="5" ry="5" x="0" y="0" width="${width}" height="8" fill="${safeProgressBarBackgroundColor}"></rect>
+      <rect rx="5" ry="5" x="0" y="0" width="${width}" height="8" style="fill: ${safeProgressBarBackgroundColor}"></rect>
       <svg data-testid="lang-progress" width="${progressPercentage}%">
         <rect
             height="8"
-            fill="${safeColor}"
             rx="5" ry="5" x="0" y="0"
             class="lang-progress"
-            style="animation-delay: ${delay}ms;"
+            style="fill: ${safeColor}; animation-delay: ${delay}ms;"
         />
       </svg>
     </svg>

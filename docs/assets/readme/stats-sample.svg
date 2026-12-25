@@ -11,9 +11,13 @@
         <title id="titleId">Alex Chen&amp;#39;s GitHub Stats, Rank: A+</title>
         <desc id="descId">Total Stars Earned: 3847, Total Commits  (last year) : 1240, Total PRs: 156, Total Issues: 89, Contributed to (last year): 64</desc>
         <style>
+          :root { --card-title: #fe428e; --card-text: #a9fef7; --card-icon: #f8d847; --card-ring: #fe428e; --card-border: #e4e2e2; --card-bg: #141321; }
+          
+          .card-bg { fill: var(--card-bg); }
+          .card-border { stroke: var(--card-border); }
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #fe428e;
+            fill: var(--card-title);
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,7 +26,7 @@
           }
           
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #a9fef7;
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: var(--card-text);
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -33,7 +37,7 @@
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7;
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text);
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -46,18 +50,18 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #f8d847;
+      fill: var(--card-icon);
       display: block;
     }
 
     .rank-circle-rim {
-      stroke: #fe428e;
+      stroke: var(--card-ring);
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: #fe428e;
+      stroke: var(--card-ring);
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -68,9 +72,36 @@
       animation: rankAnimation 1s forwards ease-in-out;
     }
     
+    @keyframes rankAnimation {
+      from {
+        stroke-dashoffset: 251.32741228718345;
+      }
+      to {
+        stroke-dashoffset: 231.22121930420877;
+      }
+    }
+  
   
 
           
+      /* Animations */
+      @keyframes scaleInAnimation {
+        from {
+          transform: translate(-5px, 5px) scale(0);
+        }
+        to {
+          transform: translate(-5px, 5px) scale(1);
+        }
+      }
+      @keyframes fadeInAnimation {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    
           
       * { animation-duration: 0s !important; animation-delay: 0s !important; }
       .stagger { opacity: 1 !important; }
@@ -87,6 +118,7 @@
           y="0.5"
           rx="4.5"
           height="99%"
+          class="card-bg card-border"
           stroke="#e4e2e2"
           width="466"
           fill="#141321"

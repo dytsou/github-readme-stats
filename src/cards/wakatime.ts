@@ -37,20 +37,12 @@ const TOTAL_TEXT_WIDTH = 275;
  * Creates the no coding activity SVG node.
  *
  * @param props The function properties.
- * @param {string} props.color No coding activity text color.
  * @param {string} props.text No coding activity translated text.
  * @returns {string} No coding activity SVG node string.
  */
-const noCodingActivityNode = ({
-  color,
-  text,
-}: {
-  color: string;
-  text: string;
-}) => {
-  const safeColor = escapeCSSValue(color);
+const noCodingActivityNode = ({ text }: { text: string }) => {
   return `
-    <text x="25" y="11" class="stat bold" fill="${safeColor}">${text}</text>
+    <text x="25" y="11" class="stat bold">${text}</text>
   `;
 };
 
@@ -232,22 +224,12 @@ const recalculatePercentages = (languages: WakaLang[]) => {
 /**
  * Retrieves CSS styles for a card.
  *
- * @param colors The colors to use for the card.
- * @param {string} colors.titleColor The title color.
- * @param {string} colors.textColor The text color.
  * @returns {string} Card CSS styles.
  */
-const getStyles = ({
-  titleColor: _titleColor,
-  textColor,
-}: {
-  titleColor: string;
-  textColor: string;
-}) => {
-  const safeTextColor = escapeCSSValue(textColor);
+const getStyles = () => {
   return `
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: ${safeTextColor};
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: var(--card-text);
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -326,14 +308,12 @@ const renderWakatimeCompactLayout = ({
   filteredLanguages,
   normalizedWidth,
   display_format,
-  textColor,
   stats,
   i18n,
 }: {
   filteredLanguages: WakaLang[];
   normalizedWidth: number;
   display_format: string;
-  textColor: string;
   stats: WakaInput;
   i18n: I18n;
 }) => {
@@ -372,7 +352,6 @@ const renderWakatimeCompactLayout = ({
         card_width: normalizedWidth,
       }).join("")
     : noCodingActivityNode({
-        color: textColor,
         text: getNoCodingActivityText(stats, i18n),
       });
 
@@ -405,7 +384,7 @@ const renderWakatimeCard = (
     icon_color,
     text_color,
     bg_color,
-    theme = "default",
+    theme,
     hide_progress,
     custom_title,
     locale,
@@ -442,7 +421,7 @@ const renderWakatimeCard = (
   const langsCount = clampValue(Number(langs_count), 1, Number(langs_count));
 
   // returns theme based colors with proper overrides and defaults
-  const { titleColor, textColor, iconColor, bgColor, borderColor } =
+  const { titleColor, textColor, iconColor, bgColor, borderColor, darkColors } =
     getCardColors({
       title_color,
       icon_color,
@@ -460,10 +439,7 @@ const renderWakatimeCard = (
   // but if rank circle is visible clamp the minimum height to `150`
   let height = Math.max(45 + (filteredLanguages.length + 1) * lheight, 150);
 
-  const cssStyles = getStyles({
-    titleColor,
-    textColor,
-  });
+  const cssStyles = getStyles();
 
   let finalLayout = "";
 
@@ -472,7 +448,6 @@ const renderWakatimeCard = (
       filteredLanguages,
       normalizedWidth,
       display_format,
-      textColor,
       stats,
       i18n,
     });
@@ -488,15 +463,14 @@ const renderWakatimeCard = (
               value: formatLanguageValue({ display_format, lang: language }),
               index,
               percent: language.percent,
-              progressBarColor: titleColor,
-              progressBarBackgroundColor: textColor,
+              progressBarColor: "var(--card-title)",
+              progressBarBackgroundColor: "var(--card-text)",
               hideProgress: hide_progress,
               progressBarWidth: normalizedWidth - TOTAL_TEXT_WIDTH,
             });
           })
         : [
             noCodingActivityNode({
-              color: textColor,
               text: getNoCodingActivityText(stats, i18n),
             }),
           ],
@@ -528,6 +502,7 @@ const renderWakatimeCard = (
       iconColor,
       bgColor,
       borderColor,
+      darkColors,
     },
   });
 
@@ -537,8 +512,6 @@ const renderWakatimeCard = (
 
   card.setHideBorder(hide_border);
   card.setHideTitle(hide_title);
-  // Sanitize color values to prevent XSS
-  const safeTextColor = escapeCSSValue(textColor);
   card.setCSS(
     `
     ${cssStyles}
@@ -558,7 +531,7 @@ const renderWakatimeCard = (
         width: 100%;
       }
     }
-    .lang-name { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeTextColor} }
+    .lang-name { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text) }
     #rect-mask rect{
       animation: slideInAnimation 1s ease-in-out forwards;
     }

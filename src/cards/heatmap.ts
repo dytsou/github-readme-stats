@@ -93,13 +93,14 @@ const renderHeatmapCard = (
     custom_title,
   } = options;
 
-  const { titleColor, textColor, bgColor, borderColor } = getCardColors({
-    title_color,
-    text_color,
-    bg_color,
-    border_color,
-    theme,
-  });
+  const { titleColor, textColor, bgColor, borderColor, darkColors } =
+    getCardColors({
+      title_color,
+      text_color,
+      bg_color,
+      border_color,
+      theme,
+    });
 
   const card = new Card({
     defaultTitle: "Contribution Heatmap",
@@ -107,7 +108,7 @@ const renderHeatmapCard = (
     width,
     height,
     border_radius,
-    colors: { titleColor, textColor, bgColor, borderColor },
+    colors: { titleColor, textColor, bgColor, borderColor, darkColors },
   });
   card.setHideBorder(hide_border);
   card.setHideTitle(hide_title);

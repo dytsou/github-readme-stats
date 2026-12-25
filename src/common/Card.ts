@@ -182,6 +182,20 @@ class Card {
   }
 
   /**
+   * CSS custom properties for one palette. Card CSS reads these, so a dark media query can swap them.
+   *
+   * @param {CardColors} colors Palette to write out.
+   * @returns {string} Declarations for the :root element.
+   */
+  renderColorVars(colors: CardColors) {
+    const bg =
+      typeof colors.bgColor === "object"
+        ? "url(#gradient)"
+        : escapeCSSValue(colors.bgColor || "");
+    return `--card-title: ${escapeCSSValue(colors.titleColor || "")}; --card-text: ${escapeCSSValue(colors.textColor || "")}; --card-icon: ${escapeCSSValue(colors.iconColor || "")}; --card-ring: ${escapeCSSValue(colors.ringColor || colors.titleColor || "")}; --card-border: ${escapeCSSValue(colors.borderColor || "")}; --card-bg: ${bg};`;
+  }
+
+  /**
    * Retrieves css animations for a card.
    *
    * @returns {string} Animation css.
@@ -229,12 +243,16 @@ class Card {
     // Security: body contains pre-sanitized SVG from internal render functions.
     // User inputs are escaped at source using escapeHtml() before reaching here.
     // Sanitize color values to prevent XSS in SVG attributes
-    const safeTitleColor = escapeCSSValue(this.colors.titleColor || "");
+    // Light values also go in presentation attributes, so the background survives where <style> is ignored.
     const safeBorderColor = escapeCSSValue(this.colors.borderColor || "");
     const safeBgColor =
       typeof this.colors.bgColor === "object"
         ? "url(#gradient)"
         : escapeCSSValue(this.colors.bgColor || "");
+    const colorVars = this.renderColorVars(this.colors);
+    const darkColorVars = this.colors.darkColors
+      ? `@media (prefers-color-scheme: dark) { :root { ${this.renderColorVars(this.colors.darkColors)} } }`
+      : "";
 
     return `
       <svg
@@ -249,9 +267,13 @@ class Card {
         <title id="titleId">${encodeHTML(this.a11yTitle)}</title>
         <desc id="descId">${encodeHTML(this.a11yDesc)}</desc>
         <style>
+          :root { ${colorVars} }
+          ${darkColorVars}
+          .card-bg { fill: var(--card-bg); }
+          .card-border { stroke: var(--card-border); }
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: ${safeTitleColor};
+            fill: var(--card-title);
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -260,7 +282,7 @@ class Card {
           }
           ${this.css}
 
-          ${process.env.NODE_ENV === "test" ? "" : this.getAnimations()}
+          ${this.getAnimations()}
           ${
             this.animations === false
               ? `
@@ -281,6 +303,7 @@ class Card {
           y="0.5"
           rx="${this.border_radius}"
           height="99%"
+          class="card-bg card-border"
           stroke="${safeBorderColor}"
           width="${this.width - 1}"
           fill="${safeBgColor}"

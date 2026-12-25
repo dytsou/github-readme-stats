@@ -4,7 +4,7 @@ import type { RepositoryData } from "../fetchers/types.js";
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
-import { encodeHTML, escapeCSSValue } from "../common/html.js";
+import { encodeHTML } from "../common/html.js";
 import { I18n } from "../common/I18n.js";
 import { icons } from "../common/icons.js";
 import { clampValue, parseEmojis } from "../common/ops.js";
@@ -24,20 +24,18 @@ const DESCRIPTION_MAX_LINES = 3;
  * Retrieves the repository description and wraps it to fit the card width.
  *
  * @param {string} label The repository description.
- * @param {string} textColor The color of the text.
  * @returns {string} Wrapped repo description SVG object.
  */
-const getBadgeSVG = (label: string, textColor: string) => {
-  const safeTextColor = escapeCSSValue(textColor);
+const getBadgeSVG = (label: string) => {
   return `
   <g data-testid="badge" class="badge" transform="translate(320, -18)">
-    <rect stroke="${safeTextColor}" stroke-width="1" width="70" height="20" x="-12" y="-14" ry="10" rx="10"></rect>
+    <rect class="badge-border" stroke-width="1" width="70" height="20" x="-12" y="-14" ry="10" rx="10"></rect>
     <text
       x="23" y="-5"
       alignment-baseline="central"
       dominant-baseline="central"
       text-anchor="middle"
-      fill="${safeTextColor}"
+      class="badge-text"
     >
       ${encodeHTML(label)}
     </text>
@@ -78,7 +76,7 @@ const renderRepoCard = (
     text_color,
     bg_color,
     show_owner = false,
-    theme = "default_repocard",
+    theme,
     border_radius,
     border_color,
     locale,
@@ -124,6 +122,7 @@ const renderRepoCard = (
     bg_color,
     border_color,
     theme,
+    baseTheme: "default_repocard",
   });
 
   const svgLanguage = primaryLanguage
@@ -167,22 +166,21 @@ const renderRepoCard = (
   card.disableAnimations();
   card.setHideBorder(hide_border);
   card.setHideTitle(false);
-  // Sanitize color values to prevent XSS
-  const safeTextColor = escapeCSSValue(colors.textColor);
-  const safeIconColor = escapeCSSValue(colors.iconColor);
   card.setCSS(`
-    .description { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeTextColor} }
-    .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeTextColor} }
-    .icon { fill: ${safeIconColor} }
+    .description { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text) }
+    .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text) }
+    .icon { fill: var(--card-icon) }
+    .badge-border { stroke: var(--card-text) }
+    .badge-text { fill: var(--card-text) }
     .badge { font: 600 11px 'Segoe UI', Ubuntu, Sans-Serif; }
     .badge rect { opacity: 0.2 }
   `);
 
   let badgeSvg = "";
   if (isTemplate) {
-    badgeSvg = getBadgeSVG(i18n.t("repocard.template"), colors.textColor);
+    badgeSvg = getBadgeSVG(i18n.t("repocard.template"));
   } else if (isArchived) {
-    badgeSvg = getBadgeSVG(i18n.t("repocard.archived"), colors.textColor);
+    badgeSvg = getBadgeSVG(i18n.t("repocard.archived"));
   }
 
   return card.render(`
