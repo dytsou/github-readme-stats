@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { queryByTestId } from "@testing-library/dom";
 import "@testing-library/jest-dom";
-import { cssToObject } from "@uppercod/css-to-object";
+import { parseCardStyles } from "./helpers/card-styles.js";
 import { renderGistCard } from "../src/cards/gist.js";
 import { themes } from "../themes/index.js";
 
@@ -19,7 +19,9 @@ const data = {
 
 /** Reads the header, description, and icon rules from the rendered card's style block. */
 const getStyles = () => {
-  const stylesObject = cssToObject(document.querySelector("style").innerHTML);
+  const stylesObject = parseCardStyles(
+    document.querySelector("style").innerHTML,
+  );
   return {
     header: stylesObject[":host"][".header "],
     description: stylesObject[":host"][".description "],
@@ -160,7 +162,7 @@ describe("test renderGistCard", () => {
       });
 
       const styleTag = document.querySelector("style");
-      const stylesObject = cssToObject(styleTag.innerHTML);
+      const stylesObject = parseCardStyles(styleTag.innerHTML);
 
       const headerClassStyles = stylesObject[":host"][".header "];
       const descClassStyles = stylesObject[":host"][".description "];

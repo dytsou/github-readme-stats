@@ -72,6 +72,16 @@ const fallbackColor = (
  * }} CardColors
  */
 
+type ResolvedCardColors = {
+  titleColor: string;
+  iconColor: string;
+  textColor: string;
+  bgColor: string | string[];
+  borderColor: string;
+  ringColor: string;
+  darkColors?: ResolvedCardColors;
+};
+
 /**
  * Returns theme based colors with proper overrides and defaults.
  *
@@ -93,13 +103,25 @@ const getCardColors = ({
   border_color,
   ring_color,
   theme,
-}: CardColorInput) => {
+  baseTheme = "default",
+}: CardColorInput): ResolvedCardColors => {
   const defaultTheme = themes.default;
   const isThemeProvided = theme !== null && theme !== undefined;
+  // No theme and no color overrides: the card follows the viewer's light/dark setting.
+  const followsColorScheme =
+    !isThemeProvided &&
+    ![
+      title_color,
+      text_color,
+      icon_color,
+      bg_color,
+      border_color,
+      ring_color,
+    ].some(Boolean);
 
   const selectedTheme: ThemeColors = isThemeProvided
     ? (themes as Record<string, ThemeColors>)[theme]
-    : defaultTheme;
+    : (themes as Record<string, ThemeColors>)[baseTheme];
 
   const defaultBorderColor =
     "border_color" in selectedTheme
@@ -149,7 +171,18 @@ const getCardColors = ({
     );
   }
 
-  return { titleColor, iconColor, textColor, bgColor, borderColor, ringColor };
+  return {
+    titleColor,
+    iconColor,
+    textColor,
+    bgColor,
+    borderColor,
+    ringColor,
+    // The dark counterpart uses the built-in dark theme; it sets its own border because that theme has none.
+    ...(followsColorScheme
+      ? { darkColors: getCardColors({ theme: "dark", border_color: "30363d" }) }
+      : {}),
+  };
 };
 
 /**

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { queryByTestId } from "@testing-library/dom";
 import "@testing-library/jest-dom";
-import { cssToObject } from "@uppercod/css-to-object";
+import { parseCardStyles } from "./helpers/card-styles.js";
 import { Card } from "../src/common/Card.js";
 import { icons } from "../src/common/icons.js";
 import { getCardColors } from "../src/common/color.js";
@@ -147,7 +147,7 @@ describe("Card", () => {
     document.body.innerHTML = card.render(``);
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
     const headerClassStyles = stylesObject[":host"][".header "];
 
     expect(headerClassStyles.fill.trim()).toBe("#f00");

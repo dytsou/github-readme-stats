@@ -5,7 +5,7 @@ import {
   queryByTestId,
 } from "@testing-library/dom";
 import "@testing-library/jest-dom";
-import { cssToObject } from "@uppercod/css-to-object";
+import { parseCardStyles } from "./helpers/card-styles.js";
 import { renderStatsCard } from "../src/cards/stats.js";
 import { CustomError } from "../src/common/error.js";
 import { themes } from "../themes/index.js";
@@ -180,7 +180,7 @@ describe("Test renderStatsCard", () => {
     document.body.innerHTML = renderStatsCard(stats);
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.textContent);
+    const stylesObject = parseCardStyles(styleTag.textContent);
 
     const headerClassStyles = stylesObject[":host"][".header "];
     const statClassStyles = stylesObject[":host"][".stat "];
@@ -206,7 +206,7 @@ describe("Test renderStatsCard", () => {
     document.body.innerHTML = renderStatsCard(stats, { ...customColors });
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
 
     const headerClassStyles = stylesObject[":host"][".header "];
     const statClassStyles = stylesObject[":host"][".stat "];
@@ -228,7 +228,7 @@ describe("Test renderStatsCard", () => {
     });
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
 
     const headerClassStyles = stylesObject[":host"][".header "];
     const statClassStyles = stylesObject[":host"][".stat "];
@@ -250,7 +250,7 @@ describe("Test renderStatsCard", () => {
       });
 
       const styleTag = document.querySelector("style");
-      const stylesObject = cssToObject(styleTag.innerHTML);
+      const stylesObject = parseCardStyles(styleTag.innerHTML);
 
       const headerClassStyles = stylesObject[":host"][".header "];
       const statClassStyles = stylesObject[":host"][".stat "];
@@ -277,7 +277,7 @@ describe("Test renderStatsCard", () => {
     });
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
 
     const headerClassStyles = stylesObject[":host"][".header "];
     const statClassStyles = stylesObject[":host"][".stat "];
@@ -306,7 +306,7 @@ describe("Test renderStatsCard", () => {
     document.body.innerHTML = renderStatsCard(stats, { ...customColors });
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
 
     const headerClassStyles = stylesObject[":host"][".header "];
     const statClassStyles = stylesObject[":host"][".stat "];

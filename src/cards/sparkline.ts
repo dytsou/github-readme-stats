@@ -6,7 +6,6 @@ import type { SparklineCardOptions } from "./types.js";
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
-import { escapeCSSValue } from "../common/html.js";
 import { clampValue } from "../common/ops.js";
 
 /** @typedef {import("../fetchers/commit-history.js").CommitSparklineData} CommitSparklineData */
@@ -139,13 +138,14 @@ const renderSparklineCard = (
     disable_animations = false,
   } = options;
 
-  const { titleColor, textColor, bgColor, borderColor } = getCardColors({
-    title_color,
-    text_color,
-    bg_color,
-    border_color,
-    theme,
-  });
+  const { titleColor, textColor, bgColor, borderColor, darkColors } =
+    getCardColors({
+      title_color,
+      text_color,
+      bg_color,
+      border_color,
+      theme,
+    });
 
   const card = new Card({
     defaultTitle: data.name,
@@ -153,17 +153,16 @@ const renderSparklineCard = (
     width,
     height,
     border_radius,
-    colors: { titleColor, textColor, bgColor, borderColor },
+    colors: { titleColor, textColor, bgColor, borderColor, darkColors },
   });
 
-  const safeAccent = escapeCSSValue(titleColor);
-  const safeText = escapeCSSValue(textColor);
-  card.setCSS(`.spark-end-label { font: 600 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeText}; opacity: 0.75 }
-    .spark-meta { font: 600 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeText}; opacity: 0.75 }
-    .spark-area { fill: ${safeAccent}; opacity: 0.22 }
-    .spark { fill: none; stroke: ${safeAccent}; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round }
-    .spark-grid { stroke: ${safeText}; stroke-width: 1; opacity: 0.1 }
-    .spark-empty { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${safeText}; opacity: 0.8 }`);
+  card.setCSS(`.spark-end-label { font: 600 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text); opacity: 0.75 }
+    .spark-meta { font: 600 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text); opacity: 0.75 }
+    .spark-area { fill: var(--card-title); opacity: 0.22 }
+    .spark { fill: none; stroke: var(--card-title); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round }
+    .spark-end-dot { fill: var(--card-title) }
+    .spark-grid { stroke: var(--card-text); stroke-width: 1; opacity: 0.1 }
+    .spark-empty { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: var(--card-text); opacity: 0.8 }`);
   card.setHideBorder(hide_border);
   card.setHideTitle(hide_title);
   if (disable_animations) {
@@ -194,7 +193,7 @@ const renderSparklineCard = (
     ${gridLines.join("")}
     <path data-testid="sparkline-area" class="spark-area" d="${geo.areaPath}"/>
     <polyline data-testid="sparkline" class="spark" points="${geo.linePoints}"/>
-    <circle data-testid="sparkline-end" cx="${geo.last.x}" cy="${geo.last.y}" r="3.5" fill="${safeAccent}"/>
+    <circle data-testid="sparkline-end" cx="${geo.last.x}" cy="${geo.last.y}" r="3.5" class="spark-end-dot"/>
     <text data-testid="sparkline-total" class="spark-end-label" x="${geo.last.x}" y="${endLabelY}" text-anchor="end">${latestTotal} commits</text>
     <text data-testid="sparkline-meta" class="spark-meta" x="${cx}" y="${chartPlotH - 2}" text-anchor="middle">+${windowAdded} in ${windowDays}d</text>`;
 

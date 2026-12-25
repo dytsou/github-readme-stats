@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { queryAllByTestId, queryByTestId } from "@testing-library/dom";
 import "@testing-library/jest-dom";
-import { cssToObject } from "@uppercod/css-to-object";
+import { parseCardStyles } from "./helpers/card-styles.js";
 import {
   MIN_CARD_WIDTH,
   calculateCompactLayoutHeight,
@@ -445,7 +445,7 @@ describe("Test renderTopLanguages", () => {
     document.body.innerHTML = renderTopLanguages(langs);
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.textContent);
+    const stylesObject = parseCardStyles(styleTag.textContent);
 
     const headerStyles = stylesObject[":host"][".header "];
     const langNameStyles = stylesObject[":host"][".lang-name "];
@@ -469,7 +469,7 @@ describe("Test renderTopLanguages", () => {
     document.body.innerHTML = renderTopLanguages(langs, { ...customColors });
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
 
     const headerStyles = stylesObject[":host"][".header "];
     const langNameStyles = stylesObject[":host"][".lang-name "];
@@ -489,7 +489,7 @@ describe("Test renderTopLanguages", () => {
     });
 
     const styleTag = document.querySelector("style");
-    const stylesObject = cssToObject(styleTag.innerHTML);
+    const stylesObject = parseCardStyles(styleTag.innerHTML);
 
     const headerStyles = stylesObject[":host"][".header "];
     const langNameStyles = stylesObject[":host"][".lang-name "];
@@ -509,7 +509,7 @@ describe("Test renderTopLanguages", () => {
       });
 
       const styleTag = document.querySelector("style");
-      const stylesObject = cssToObject(styleTag.innerHTML);
+      const stylesObject = parseCardStyles(styleTag.innerHTML);
 
       const headerStyles = stylesObject[":host"][".header "];
       const langNameStyles = stylesObject[":host"][".lang-name "];
