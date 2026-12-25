@@ -26,7 +26,7 @@ jobs:
       id-token: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -37,13 +37,13 @@ jobs:
 
       - name: Publish to npmjs
         id: npmjs
-        uses: dytsou/release/npm-publish@28ca99cf5b84a1cca51ef18a5e7561f9466fe17f # v1.6.0
+        uses: dytsou/release/npm-publish@4f1ec0341aeec7f438eadc1f3ba1a9d15e111ee3 # v1.8.0
         with:
           node-version-file: .nvmrc
 
       - name: Publish to GitHub Packages
         id: ghpkg
-        uses: dytsou/release/github-packages@28ca99cf5b84a1cca51ef18a5e7561f9466fe17f # v1.6.0
+        uses: dytsou/release/github-packages@4f1ec0341aeec7f438eadc1f3ba1a9d15e111ee3 # v1.8.0
         with:
           node-version-file: .nvmrc
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -57,7 +57,7 @@ jobs:
         if:
           steps.npmjs.outputs.published == 'true' ||
           steps.ghpkg.outputs.published == 'true'
-        uses: dytsou/release/github@28ca99cf5b84a1cca51ef18a5e7561f9466fe17f # v1.3.5 (@v1)
+        uses: dytsou/release/github@4f1ec0341aeec7f438eadc1f3ba1a9d15e111ee3 # v1.3.5 (@v1)
         with:
           from-package-json: "true"
           move-major-tag: "false"
