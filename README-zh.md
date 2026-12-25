@@ -1,8 +1,10 @@
-# GitHub Readme Stats
-
-在 README 中動態產生 GitHub 統計卡片。
-
-![Powered by Cloudflare Workers](https://img.shields.io/badge/Powered%20by-Cloudflare%20Workers-F38020?logo=cloudflare&logoColor=white)
+<div align="center">
+  <a href="https://github.com/dytsou/github-readme-stat" target="_blank" rel="noopener noreferrer">
+    <img
+      src="docs/assets/social-preview.svg"
+    />
+  </a>
+</div>
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dytsou/github-readme-stats)
 
