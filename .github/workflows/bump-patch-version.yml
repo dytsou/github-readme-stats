@@ -28,4 +28,4 @@ jobs:
           fetch-tags: true
 
       - name: Bump patch version and open PR
-        uses: dytsou/release/bump-patch-version@4f1ec0341aeec7f438eadc1f3ba1a9d15e111ee3 # v1.3.5 (@v1)
+        uses: dytsou/release/bump-patch-version@ca45691cb841ae4c22b0813fea754f0d1dd0eef8 # v1.3.5 (@v1)
